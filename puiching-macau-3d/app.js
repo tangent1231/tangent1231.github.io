@@ -1,5 +1,5 @@
-import {prepareMotion} from './motion.js?v=3.3'
-import {build,clearPath,boundary,walls} from './world.js?v=3.3'
+import {prepareMotion} from './motion.js?v=3.4'
+import {build,clearPath,boundary,walls} from './world.js?v=3.4'
 const $=s=>document.getElementById(s),canvas=$('world'),ctx=canvas.getContext('2d',{alpha:false})
 const paths={
  map:'M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2z M9 3v16M15 5v16',
@@ -29,14 +29,16 @@ const stops=[
  {k:'H',title:'綜合大樓',sub:'圖書館、培正堂與科創空間',text:'站在操場望向 H 座，可以看到白色長柱與橫跨外牆的玻璃窗。樓內設有圖書館、培正堂、創新科教館和 AI 創藝坊。',pin:[-7,51.4,-30],eye:[-6,8,.055,-.61],view:[-7,25,-25,.21,.29,79],pic:4},
  {k:'field',title:'大操場',sub:'籃球場與升旗區',text:'站在球場中央，沿黑色籃球架往後看，就是升旗區。國旗和區旗旁的長形樹池，也為同學提供了休息的座位。',pin:[-8.8,.4,-2],eye:[-10,-7.4,-2.41,-.224],view:[-8,1.5,3,-.045,1.218,59],pic:1},
  {k:'E',title:'教學大樓',sub:'創校九十五周年紀念堂',text:'E 座沿賈伯樂提督街一側延伸，面向操場的一排青綠色拱廊下，種滿了花草。樓內除了課室，亦有物理實驗室、地理室和樂隊排練室等學習空間。',pin:[-33,25,5],eye:[-4,2,1.82,-.34],view:[-32,12,8,1.53,.44,49]},
- {k:'D',title:'小學教學樓',sub:'高小課室與實驗室',text:'沿 E 座走到球場另一端便來到 D 座。這裡有高小課室、生物及化學實驗室，與旁邊的 B 座一起圍出一片活動空間。',pin:[-35,25,43],eye:[-13,22,2.419,-.397],view:[-33,12,36,2.28,.41,38]},
+ {k:'D',title:'小學教學樓',sub:'臨街入口與高小課室',text:'D 座臨街一面有青綠色外牆、白色立柱和深色欄杆。校徽下方的鐵閘通往校內，穿過青綠色橫樑下的大廳，就可走到操場。',pin:[-35,25,43],eye:[-13,22,2.419,-.397],view:[-33,12,36,2.28,.41,38]},
  {k:'B',title:'幼稚園',sub:'創校一百一十五周年紀念大樓',text:'面向操場的 B 座有着淡黃色外牆、白色窗框和一排高窗。這裡設有幼稚園課室、雨天操場和顧嘉煇體育館。',pin:[-.3,27,39],eye:[-7.88,-3,-2.94,-.334],view:[-1,12,38,-2.83,.44,54],pic:1},
- {k:'A',title:'行政大樓',sub:'前盧廉若公館',text:'這幢薄荷綠色的兩層洋樓原為盧廉若公館，現為培正中學行政大樓。從操場可見木百葉窗與陽台，轉到花園一面，便能看見兩層拱廊與中央山花。',pin:[22.5,15.5,6.5],eye:[-10,-8,-2.106,-.171],view:[22,6,6,-1.71,.372,42],pic:0},
+ {k:'A',title:'行政大樓',sub:'前盧廉若公館',text:'這幢薄荷綠色的兩層洋樓原為盧廉若公館，現為培正中學行政大樓。從操場可見木百葉窗與陽台，轉到花園一面，便能看見兩層拱廊、中央山花和台階兩旁的三角梅。',pin:[22.5,15.5,6.5],eye:[-10,-8,-2.106,-.171],view:[22,6,6,-1.71,.372,42],pic:0},
  {k:'shade',title:'A、C 座遮雨棚',sub:'從行政樓通往小操場',text:'沿着行政樓側面的斜道，抬頭可見淺色的透光頂棚。兩側的三角形金屬桁架承托着棚頂，下方的步道通往小操場。',eye:[37.46,-9.33,2.654,-.178],view:[34.74,2.71,-4.65,2.62,-.177,5.39],near:true},
- {k:'C',title:'中學教學樓',sub:'中學課室與電腦室',text:'C 座在行政大樓另一邊，面向小操場，設有中學課室及電腦室。在小操場可以看見圍繞樹幹的圓形座椅，以及通往行政樓的遮雨棚。',pin:[53,25,-17],eye:[47,2,-.48,-.376],view:[52,11,-15,.16,.54,50]}
+ {k:'C',title:'中學教學樓',sub:'中學課室與電腦室',text:'C 座在行政大樓另一邊，面向小操場，設有中學課室及電腦室。在小操場可以看見樹下的圓形座椅、窗前的三角梅和通往行政樓的遮雨棚。',pin:[53,25,-17],eye:[47,2,-.48,-.376],view:[52,11,-15,.16,.54,50]}
 ]
 const sightlines={
- A:[['操場側',null],['花園側',[23,6.25,7,.486,.253,38],[33.5,28,.456,-.255]],['小操場側',[23,6.3,6,1.35,.392,41],[41.3,-2.6,1.964,-.246]],['紅瓦屋頂',[23,8.3,6,-1.744,.934,42]]],
+ D:[['校內側',null],['臨街入口',[-40.02,2.48,35.5,-1.786,-.087,7.28],[-44.74,35.116,-1.652,-.088]],['外牆',[-39.9,9.14,38.95,-2.29,.227,32.9],[-44.6,42,-2.38,-.41]],['門廳',[-34.51,1.71,35.93,-1.652,.01,4.4],[-38.5,35.63,-1.652,.008]]],
+ C:[['小操場',null],['三角梅',[50.65,4.97,-11.1,-.284,-.304,7.74],[48.53,-3.94,-.284,-.304]]],
+ A:[['操場側',null],['花園側',[23,6.25,7,.486,.253,38],[33.5,28,.456,-.255]],['小操場側',[23,6.3,6,1.35,.392,41],[41.3,-2.6,1.964,-.246]],['紅瓦屋頂',[23,8.3,6,-1.744,.934,42]],['三角梅',[34.6,1.21,16.95,.03,.022,5.48],[34.53,21.43,.084,-.056]]],
  field:[['全景',null],['升旗區',[-6.48,8.1,17.6,2.59,.093,28],[2,1.9,2.62,-.315]]],
  lobby:[
   ['大廳',null],
@@ -89,7 +91,11 @@ function animate(target,duration=830){
  transition={from,delta,lift,start:performance.now(),duration:reduced.matches?0:duration}
  redraw()
 }
-function closeUp(){return idx>=0&&stops[idx].near&&mode!=='walk'}
+function closeUp(){
+ if(idx<0||mode==='walk')return false
+ const k=stops[idx].k
+ return stops[idx].near||(k==='D'&&(angleIndex===1||angleIndex===3))||(k==='C'&&angleIndex===1)||(k==='A'&&angleIndex===4)
+}
 function viewCam(v){
  let [x,y,z,a,b,d]=v
  
@@ -100,7 +106,7 @@ function viewCam(v){
   if(mobile()&&!tiny())focal=W*.90
   if(closeUp())focal=Math.min(W*.58,H*.82)*magnification
   if(stops[idx].k==='field'&&angleIndex===1)focal=Math.min(W*.79,H*1.039)
-  else if(stops[idx].k==='A')focal=Math.min(W*.81,H*1.039)
+  else if(stops[idx].k==='A'&&!closeUp())focal=Math.min(W*.81,H*1.039)
  }
  let cx=W*.5,cy=H*.495
  if(idx!==-1&&mode!=='walk'){
@@ -174,7 +180,7 @@ async function initRenderer(module){
   try{
    let upload
    try{upload=prepareMotion(layer,useSoftware)}catch{upload=null}
-   worker=new Worker(new URL('./renderer.js?v=3.3',import.meta.url))
+   worker=new Worker(new URL('./renderer.js?v=3.4',import.meta.url))
    const buffer=new ArrayBuffer(4150000*4)
    let mesh
    build({memory:{buffer},data:()=>0,bake:count=>{mesh=new Uint8Array(buffer,0,count*40)}})
@@ -494,7 +500,7 @@ function resize(){
 window.addEventListener('resize',resize)
 async function start(){
  resize();cam=homeCam()
- const buf=await (await fetch('scene.wasm?v=3.3')).arrayBuffer()
+ const buf=await (await fetch('scene.wasm?v=3.4')).arrayBuffer()
  const [module]=await Promise.all([WebAssembly.compile(buf),document.querySelector('.brand img').decode().catch(()=>{})])
  await initRenderer(module)
  function atLink(){
