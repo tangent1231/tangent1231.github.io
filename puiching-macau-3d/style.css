@@ -80,3 +80,5 @@ dialog{width:min(calc(100% - 32px),460px);border-radius:22px;max-height:85dvh;pa
 #angles button:hover{background:#d3e5fe}
 .focused .air,.touring .air,.walking .air{background:linear-gradient(#edf7ff42,transparent 14%,transparent 85%,#1332521f)}
 @media(max-width:720px) {#angles{margin:8px 0 11px}#angles button{padding:7px 9px}}
+
+#motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

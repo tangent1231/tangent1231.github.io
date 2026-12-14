@@ -1,4 +1,5 @@
-import {build,clearPath,boundary,walls} from './world.js?v=3.2'
+import {prepareMotion} from './motion.js?v=3.3'
+import {build,clearPath,boundary,walls} from './world.js?v=3.3'
 const $=s=>document.getElementById(s),canvas=$('world'),ctx=canvas.getContext('2d',{alpha:false})
 const paths={
  map:'M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2z M9 3v16M15 5v16',
@@ -74,7 +75,7 @@ const mobile=()=>W<=720,tiny=()=>H<530
 const homeCam=()=>[10,14.6,6,.94,.776,224]
 let dirty=true,rest=0,rendered=false,proj,go=null,walkPos=0,joystick=[0,0],keys=new Set(),pointers=new Map(),trav=0,lastTime=0
 function redraw(){
- dirty=true;revision++;rest=performance.now()+145
+ dirty=true;revision++;rest=performance.now()+(motion?360:210)
  if(pending?.fine&&!pending.cancelled){
   pending.cancelled=true
   worker.postMessage({cancel:true})
@@ -119,12 +120,14 @@ function project([x,y,z]){
 function pinLayout(){
  if(mode!=='orbit'||!labels||idx!==-1)return
  const small=mobile(),safe=[]
+ // Read all label bounds before writing positions, avoiding forced layout per pin.
+ const sizes=stops.map(p=>p.el?[p.el.offsetWidth||105,p.el.offsetHeight||36]:null)
  for(let i of [7,2,6,9,4,5,3]){
   let p=stops[i],el=p.el,[x,y]=project(p.pin)
   let stem=small?14:24
   if(p.k==='field')stem=small?13:17
   if(W<=560&&p.k==='D')stem=25
-  let ww=el.offsetWidth||105,hh=el.offsetHeight||36
+  let [ww,hh]=sizes[i]
   let top=y-stem-hh
   let close=top<5||x-ww/2<4||x+ww/2>W-4||top+hh>H-22||
    (top<(small?65:92)&&(x< (small?205:300)||x>W-(small?174:300)))||
@@ -156,20 +159,36 @@ function miniMap(){
  g.translate(cam[0],cam[2]);g.rotate(-cam[3]);g.fillStyle='#1558d9';g.lineWidth=1.7;g.strokeStyle='#fff'
  g.beginPath();g.moveTo(0,-10);g.lineTo(6,5);g.lineTo(0,3);g.lineTo(-6,5);g.closePath();g.fill();g.stroke()
 }
-// One display resolution for every camera state, including pinch and wheel.
-// Motion reduces lighting samples only. The pixel budget follows the Wasm heap.
-let worker=null,pending=null,recycle=null,revision=0
+// Direct GPU movement with high quality, cancellable CPU refinement on rest.
+let worker=null,pending=null,recycle=null,revision=0,motion=null,zoomUntil=0
+const layer=document.createElement('canvas')
+layer.id='motion';layer.hidden=true;layer.setAttribute('aria-hidden','true')
+canvas.after(layer)
+function useSoftware(){
+ motion=null
+ layer.hidden=true
+ redraw()
+}
 async function initRenderer(module){
  if(window.Worker){
   try{
-   worker=new Worker(new URL('./renderer.js?v=3.2',import.meta.url))
+   let upload
+   try{upload=prepareMotion(layer,useSoftware)}catch{upload=null}
+   worker=new Worker(new URL('./renderer.js?v=3.3',import.meta.url))
    const buffer=new ArrayBuffer(4150000*4)
    let mesh
    build({memory:{buffer},data:()=>0,bake:count=>{mesh=new Uint8Array(buffer,0,count*40)}})
    await new Promise((resolve,reject)=>{
     worker.onerror=reject
-    worker.onmessage=({data})=>data.ready?resolve():reject(Error(data.error))
-    worker.postMessage({module,mesh},[buffer])
+    worker.onmessage=({data})=>{
+     if(!data.ready){reject(Error(data.error));return}
+     if(upload&&data.assets){
+      try{motion=upload(data.assets)}catch{useSoftware()}
+     }
+     upload=null
+     resolve()
+    }
+    worker.postMessage({module,mesh,gpu:!!upload},[buffer])
    })
    worker.onmessage=({data})=>{
     if(data.error)return recover()
@@ -197,8 +216,11 @@ async function initRenderer(module){
 }
 function present(frame,rgba){
  const {w,h,p}=frame
- if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
- ctx.putImageData(new ImageData(rgba,w,h),0,0)
+ if(rgba){
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  ctx.putImageData(new ImageData(rgba,w,h),0,0)
+  layer.hidden=true
+ }
  proj=p
  $('needle').setAttribute('transform','rotate('+((frame.yaw-.75747)*180/pi)+')')
  if(mode==='walk')miniMap();else pinLayout()
@@ -207,11 +229,23 @@ function present(frame,rgba){
 function render(fine){
  const p=viewCam(cam)
  if(!proj)proj=p
- const ratio=Math.min(Math.max(1.45,window.devicePixelRatio||1),Math.sqrt(4320000/(W*H)))
+ // GPU and all zoom gestures use full resolution. CPU-only walking and
+ // rotation skip supersampling. Never queue a high quality pass during input.
+ const full=Math.min(Math.max(1.45,window.devicePixelRatio||1),Math.sqrt(4320000/(W*H)))
+ const ratio=motion||fine||performance.now()<zoomUntil||transition?.zoom?full:
+  Math.min(full,Math.max(1,Math.min(window.devicePixelRatio||1,Math.sqrt(1250000/(W*H)))))
  const w=Math.max(2,Math.floor(W*ratio)),h=Math.max(2,Math.floor(H*ratio))
- const args=[w,h,p.f*ratio,p.cx*ratio,p.cy*ratio,p.x,p.y,p.z,p.s,p.c,p.t,p.r,fine?1:0]
  const frame={w,h,p,W,H,yaw:cam[3],revision,fine}
+ if(motion&&!fine){
+  try{
+   if(!motion(p,w,h,W,H))return false
+   layer.hidden=false;present(frame)
+   return true
+  }catch{useSoftware();if(pending)return false}
+ }
+ const args=[w,h,p.f*ratio,p.cx*ratio,p.cy*ratio,p.x,p.y,p.z,p.s,p.c,p.t,p.r,fine?1:0]
  if(worker){
+  if(recycle&&recycle.length!==w*h*4)recycle=null
   pending=frame
   worker.postMessage({args,recycle},recycle?[recycle.buffer]:[])
   recycle=null
@@ -283,6 +317,7 @@ function play(){
 }
 function zoom(factor){
  if(mode==='walk')return
+ zoomUntil=performance.now()+600
  if(closeUp()){
   magnification=clamp(magnification/factor,.65,3.8)
   redraw();return
@@ -362,6 +397,7 @@ canvas.addEventListener('pointermove',e=>{
  trav+=Math.abs(dx)+Math.abs(dy)
  pointers.set(e.pointerId,to)
  if(pointers.size>=2&&mode!=='walk'){
+  zoomUntil=performance.now()+600
   const other=[...pointers.values()].find(p=>p!==to)
   const dist=p=>Math.max(6,Math.hypot(p[0]-other[0],p[1]-other[1]))
   if(closeUp())magnification=clamp(magnification*dist(to)/dist(old),.65,3.8)
@@ -420,10 +456,14 @@ function update(dt){
  let scale=Math.min(norm,5.9*dt)/Math.max(go ? .01 : 1,norm)
  let x=cam[0]+scale*dx,z=cam[2]+scale*dz
  let moved=false
- if(clearPath(x,cam[2])){cam[0]=x;moved=true}
- else if(go){go=null;return}
- if(clearPath(cam[0],z)){cam[2]=z;moved=true}
- else if(go)go=null
+ if(x!==cam[0]){
+  if(clearPath(x,cam[2])){cam[0]=x;moved=true}
+  else if(go){go=null;return}
+ }
+ if(z!==cam[2]){
+  if(clearPath(cam[0],z)){cam[2]=z;moved=true}
+  else if(go)go=null
+ }
  if(moved)redraw()
 }
 function tick(t){
@@ -438,13 +478,12 @@ function tick(t){
   redraw()
  }
  update(dt)
- if(!pending&&W&&H){
+ if(W&&H){
   const settled=rest&&t>=rest&&!transition
-  if(dirty){
-   render(false)
-   dirty=false
+  if(dirty&&(motion||!pending)){
+   dirty=render(false)===false
    if(settled)rest=t+1
-  }else if(settled){rest=0;render(true)}
+  }else if(settled&&!pending&&!dirty){rest=0;render(true)}
  }
  requestAnimationFrame(tick)
 }
@@ -455,7 +494,7 @@ function resize(){
 window.addEventListener('resize',resize)
 async function start(){
  resize();cam=homeCam()
- const buf=await (await fetch('scene.wasm?v=3.2')).arrayBuffer()
+ const buf=await (await fetch('scene.wasm?v=3.3')).arrayBuffer()
  const [module]=await Promise.all([WebAssembly.compile(buf),document.querySelector('.brand img').decode().catch(()=>{})])
  await initRenderer(module)
  function atLink(){
