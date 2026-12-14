@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant-MO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9f5fc">
+<meta name="description" content="線上遊覽澳門培正中學高士德校區，俯瞰六座校舍，在球場和行政大樓之間漫步，看看校園今昔。">
+<title>澳門培正中學｜高士德校區 3D 校園導覽</title>
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+ <canvas id="world" aria-label="高士德校區 3D 地圖，可拖動旋轉視角，滾動縮放，或從地點清單選取校舍" tabindex="0"></canvas>
+ <div class="air"></div><div id="pins"></div>
+ <header>
+  <button class="brand" id="home" title="返回校園全景">
+    <img src="crest.png" alt="" width="58" height="58">
+    <span><strong>澳門培正中學</strong><small>高士德校區<i></i>3D 校園導覽</small></span>
+  </button>
+  <nav class="headbuttons" aria-label="地圖功能">
+   <button id="places" class="skin wide" aria-label="地點清單" aria-expanded="false" aria-controls="drawer"><i data-i="map"></i><span>地點清單</span></button>
+   <button id="help" class="skin round" title="操作說明" aria-label="操作說明"><i data-i="help"></i></button>
+   <button id="full" class="skin round" title="全螢幕" aria-label="全螢幕"><i data-i="full"></i></button>
+  </nav>
+ </header>
+ <aside id="drawer" class="skin" hidden>
+  <div class="row"><h2>地點清單</h2><button class="min" data-close="drawer" aria-label="關閉清單"><i data-i="x"></i></button></div>
+  <div id="placeList"></div>
+ </aside>
+ <aside id="detail" class="skin" hidden>
+   <div class="row"><span id="zone"></span><button class="min" id="closeDetail" aria-label="關閉介紹"><i data-i="x"></i></button></div>
+   <h2 id="placeName"></h2><p id="desc"></p>
+   <div id="actions"><button class="primary" id="goWalk"><i data-i="walk"></i>到這裡漫步</button><button class="secondary" id="seePhoto"><i data-i="image"></i>看實景</button></div>
+   <div id="tourButtons" hidden>
+    <div class="progress"><div></div></div>
+    <div class="row"><button class="secondary" id="prev">上一站</button><button class="min" id="auto" title="自動導覽" aria-label="自動導覽"><i data-i="play"></i></button><button class="primary" id="next">下一站</button></div>
+   </div>
+ </aside>
+ <div class="tools" aria-label="視角控制">
+  <button id="compass" class="skin round" title="朝向正北" aria-label="朝向正北">
+   <svg width="42" height="42" viewBox="-24 -24 48 48">
+    <g id="needle"><text y="-13" text-anchor="middle" fill="#314a66" font-size="10" font-weight="750">N</text><path d="M0 -10 L5.6 5 0 3 -5.6 5Z" fill="#eb4742"/><path d="M0 17 L5.6 5 0 3 -5.6 5Z" fill="#70839c"/></g>
+   </svg>
+  </button>
+  <div id="zoom" class="skin">
+   <button id="plus" title="放大" aria-label="放大"><i data-i="plus"></i></button>
+   <button id="minus" title="縮小" aria-label="縮小"><i data-i="minus"></i></button>
+  </div>
+  <button id="center" class="skin round" title="重設視角" aria-label="重設視角"><i data-i="center"></i></button>
+  <button id="labels" class="skin round" title="隱藏地標" aria-label="隱藏地標" aria-pressed="true"><i data-i="tag"></i></button>
+ </div>
+ <button id="album" aria-label="開啟校園相簿"><img src="courtyard.jpg" alt=""><span><i data-i="image"></i>校園相簿</span></button>
+ <div id="walkMap" class="skin" hidden><canvas id="radar" width="344" height="286" aria-label="目前位置"></canvas></div>
+ <div id="stick" aria-label="向不同方向拖動來行走" hidden><div id="knob"></div></div>
+ <div class="bottom">
+  <div id="hint"></div>
+  <nav class="modes skin" aria-label="遊覽方式">
+   <button id="orbit" aria-pressed="true"><i data-i="cube"></i>校園全景</button>
+   <button id="walk" aria-pressed="false"><i data-i="walk"></i>自由漫步</button>
+   <button id="tour" aria-pressed="false"><i data-i="route"></i>導覽路線</button>
+  </nav>
+ </div>
+ <button id="credits">3D 示意模型 · © OpenStreetMap contributors</button>
+ <div id="loader"><img src="crest.png" alt="" width="65"><p>正在建構 3D 校園…</p></div>
+</main>
+<dialog id="instructions">
+ <div class="row"><h2>遊覽指南</h2><button class="min" data-close="instructions" aria-label="關閉說明"><i data-i="x"></i></button></div>
+ <section><i data-i="cube"></i><div><b>校園全景</b><p>拖動旋轉校園，滾動滑鼠或用雙指縮放。按住 Shift 拖動可平移地圖。點選地標即可近看校舍。</p></div></section>
+ <section><i data-i="walk"></i><div><b>自由漫步</b><p>拖動環視，用 WASD、方向鍵或左下角搖桿行走。點選地面可向該處前進，亦可從地點清單直接前往。</p></div></section>
+ <section><i data-i="route"></i><div><b>導覽路線</b><p>從高士德大馬路出發，沿八個站點認識校園。可逐站瀏覽，或按播放鍵自動前往下一站。</p></div></section>
+ <button id="moreInfo" class="secondary">關於模型與資料來源</button>
+</dialog>
+<dialog id="about">
+ <div class="row"><h2>關於這座校園</h2><button class="min" data-close="about" aria-label="關閉資料"><i data-i="x"></i></button></div>
+ <p>澳門培正中學高士德校區<br>澳門高士德大馬路 7 號</p>
+ <p>這是非官方的 3D 校園導覽。六座校舍的位置、輪廓與樓層參照公開地圖，外觀依照片重建。部分高度、窗戶、天台、植栽及鄰近街景為示意。漫步範圍限於室外及校門通道，實際通行請依校方指示。</p>
+ <h3>資料與影像</h3>
+ <p>地圖資料 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>（ODbL） · <a href="https://www.openstreetmap.org/way/265433532" target="_blank" rel="noopener">校區地圖</a></p>
+ <p>校徽、校園照片及沿革取自<a href="https://www.puiching.edu.mo/site/school-history/" target="_blank" rel="noopener">澳門培正中學</a>。H 座建築照片取自<a href="https://www.caa.com.mo/index.php?id=19&amp;page=project" target="_blank" rel="noopener">新域城市規劃暨工程顧問有限公司</a>。</p>
+ <p><a href="https://www.culturalheritage.mo/zh/detail/99946" target="_blank" rel="noopener">澳門文化遺產 · 培正中學行政大樓</a></p>
+</dialog>
+<dialog id="gallery">
+ <div class="row"><h2>校園相簿</h2><button class="min" data-close="gallery" aria-label="關閉相簿"><i data-i="x"></i></button></div>
+ <div class="photo"><img id="bigPhoto" alt=""></div>
+ <div class="row caption"><div><b id="photoTitle"></b><small id="byline"></small></div>
+ <div class="step"><button class="min" id="backPic" aria-label="上一張"><i data-i="back"></i></button><span id="picCount"></span><button class="min" id="nextPic" aria-label="下一張"><i data-i="forward"></i></button></div>
+ </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>
