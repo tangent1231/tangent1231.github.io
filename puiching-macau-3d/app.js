@@ -1,4 +1,4 @@
-import {build,clearPath,boundary,walls} from './world.js?v=3.1'
+import {build,clearPath,boundary,walls} from './world.js?v=3.2'
 const $=s=>document.getElementById(s),canvas=$('world'),ctx=canvas.getContext('2d',{alpha:false})
 const paths={
  map:'M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2z M9 3v16M15 5v16',
@@ -24,7 +24,7 @@ document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i))
 const pi=Math.PI,sin=Math.sin,cos=Math.cos,clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const stops=[
  {k:'gate',title:'高士德校門',sub:'高士德大馬路 7 號',text:'從高士德大馬路出發，抬頭可以看到 H 座的玻璃外牆。沿校門通道往前走，便會來到兩個並排的籃球場。',eye:[-15,-44,pi,-.08],view:[-15.1,6.4,-40,3.05,.12,22],pic:3},
- {k:'lobby',title:'H 座入口',sub:'洗手台、玻璃門與玻璃房',text:'從高士德校門進來，左手邊是洗手台。沿通道走到出校門的位置，可以看到左邊的玻璃門和右邊的玻璃房。',eye:[-16.73,-42.73,-2.8,.088],view:[-14.15,1.35,-34.35,-2.824,.082,8.66],near:true},
+ {k:'lobby',title:'H 座大廳',sub:'高士德校門與玻璃房',text:'從街邊的開放通道入校，左手邊是洗手台。往前走，左邊有玻璃門，右邊是玻璃房。沿小方磚鋪成的通道直走便到操場。',eye:[-15.98,-37.09,3.323,.033],view:[-14.95,1.58,-31.45,3.323,.033,5.73],near:true},
  {k:'H',title:'綜合大樓',sub:'圖書館、培正堂與科創空間',text:'站在操場望向 H 座，可以看到白色長柱與橫跨外牆的玻璃窗。樓內設有圖書館、培正堂、創新科教館和 AI 創藝坊。',pin:[-7,51.4,-30],eye:[-6,8,.055,-.61],view:[-7,25,-25,.21,.29,79],pic:4},
  {k:'field',title:'大操場',sub:'籃球場與升旗區',text:'站在球場中央，沿黑色籃球架往後看，就是升旗區。國旗和區旗旁的長形樹池，也為同學提供了休息的座位。',pin:[-8.8,.4,-2],eye:[-10,-7.4,-2.41,-.224],view:[-8,1.5,3,-.045,1.218,59],pic:1},
  {k:'E',title:'教學大樓',sub:'創校九十五周年紀念堂',text:'E 座沿賈伯樂提督街一側延伸，面向操場的一排青綠色拱廊下，種滿了花草。樓內除了課室，亦有物理實驗室、地理室和樂隊排練室等學習空間。',pin:[-33,25,5],eye:[-4,2,1.82,-.34],view:[-32,12,8,1.53,.44,49]},
@@ -37,11 +37,18 @@ const stops=[
 const sightlines={
  A:[['操場側',null],['花園側',[23,6.25,7,.486,.253,38],[33.5,28,.456,-.255]],['小操場側',[23,6.3,6,1.35,.392,41],[41.3,-2.6,1.964,-.246]],['紅瓦屋頂',[23,8.3,6,-1.744,.934,42]]],
  field:[['全景',null],['升旗區',[-6.48,8.1,17.6,2.59,.093,28],[2,1.9,2.62,-.315]]],
- lobby:[['入口',null],['洗手台',[-12.14,1.14,-37.29,-2.046,.223,3.87],[-15.66,-39.31,-2.041,.225]],['玻璃房',[-16.34,1.61,-29.33,2.461,.054,5.17],[-13.68,-33.34,2.451,.041]]]
+ lobby:[
+  ['大廳',null],
+  ['臨街雙門',[-7.05,2.42,-39.78,2.672,-.145,5.57],[-4.73,-44.12,2.64,-.145]],
+  ['洗手台',[-11.69,1.16,-37.81,-1.98,.203,3.04],[-14.43,-39.01,-1.98,.203]],
+  ['玻璃房',[-19.28,1.64,-34.02,2.016,.035,4.18],[-15.5,-35.82,2.016,.035]],
+  ['望向校門',[-15.1,1.64,-29.15,.027,.008,6.38],[-14.92,-22.77,.027,.008]]
+ ]
 }
 let angleIndex=0
 function setAngle(index){
  angleIndex=index
+ magnification=1
  let p=stops[idx],angles=sightlines[p.k]
  for(let [j,b] of [...$('angles').children].entries())b.setAttribute('aria-pressed',j===index)
  cam=(angles[index][1]||p.view).slice();transition=null;redraw()
@@ -61,11 +68,18 @@ stops.forEach((p,i)=>{
  pin.setAttribute('aria-label',nameOf(p));p.el=pin;$('pins').append(pin)
 })
 function nameOf(p){return p.k.length===1?p.k+' 座 · '+p.title:p.title}
+let magnification=1
 let W,H,engine,mode='orbit',idx=-1,labels=true,cam,auto=0,transition,photo=0
 const mobile=()=>W<=720,tiny=()=>H<530
 const homeCam=()=>[10,14.6,6,.94,.776,224]
 let dirty=true,rest=0,rendered=false,proj,go=null,walkPos=0,joystick=[0,0],keys=new Set(),pointers=new Map(),trav=0,lastTime=0
-function redraw(){dirty=true;rest=performance.now()+135}
+function redraw(){
+ dirty=true;revision++;rest=performance.now()+145
+ if(pending?.fine&&!pending.cancelled){
+  pending.cancelled=true
+  worker.postMessage({cancel:true})
+ }
+}
 function animate(target,duration=830){
  go=null
  let from=cam.slice(),delta=target.map((v,i)=>v-from[i])
@@ -83,7 +97,7 @@ function viewCam(v){
  if(idx!==-1&&mode!=='walk'){
   focal=Math.min(W*.928,H*1.23)
   if(mobile()&&!tiny())focal=W*.90
-  if(closeUp())focal=Math.min(W*.58,H*.82)
+  if(closeUp())focal=Math.min(W*.58,H*.82)*magnification
   if(stops[idx].k==='field'&&angleIndex===1)focal=Math.min(W*.79,H*1.039)
   else if(stops[idx].k==='A')focal=Math.min(W*.81,H*1.039)
  }
@@ -142,17 +156,69 @@ function miniMap(){
  g.translate(cam[0],cam[2]);g.rotate(-cam[3]);g.fillStyle='#1558d9';g.lineWidth=1.7;g.strokeStyle='#fff'
  g.beginPath();g.moveTo(0,-10);g.lineTo(6,5);g.lineTo(0,3);g.lineTo(-6,5);g.closePath();g.fill();g.stroke()
 }
-function render(fine){
- proj=viewCam(cam)
- const p=proj
- const ratio=fine?Math.min(2.4,Math.sqrt(3740000/(W*H))):Math.min(1.06,Math.sqrt(462000/(W*H)))
- const w=Math.max(2,Math.round(W*ratio)),h=Math.max(2,Math.round(H*ratio))
+// One display resolution for every camera state, including pinch and wheel.
+// Motion reduces lighting samples only. The pixel budget follows the Wasm heap.
+let worker=null,pending=null,recycle=null,revision=0
+async function initRenderer(module){
+ if(window.Worker){
+  try{
+   worker=new Worker(new URL('./renderer.js?v=3.2',import.meta.url))
+   const buffer=new ArrayBuffer(4150000*4)
+   let mesh
+   build({memory:{buffer},data:()=>0,bake:count=>{mesh=new Uint8Array(buffer,0,count*40)}})
+   await new Promise((resolve,reject)=>{
+    worker.onerror=reject
+    worker.onmessage=({data})=>data.ready?resolve():reject(Error(data.error))
+    worker.postMessage({module,mesh},[buffer])
+   })
+   worker.onmessage=({data})=>{
+    if(data.error)return recover()
+    const frame=pending
+    pending=null
+    recycle=data.rgba
+    if(data.cancelled)return
+    // Discard obsolete lighting passes and frames for an old viewport.
+    if(frame.W===W&&frame.H===H&&(!frame.fine||frame.revision===revision||!rendered))
+     present(frame,recycle)
+   }
+   worker.onerror=recover
+   return
+  }catch{worker?.terminate();worker=null}
+ }
+ function fallback(){
+  engine=new WebAssembly.Instance(module).exports
+  build(engine)
+ }
+ function recover(){
+  worker?.terminate();worker=null;pending=null;recycle=null
+  fallback();redraw()
+ }
+ fallback()
+}
+function present(frame,rgba){
+ const {w,h,p}=frame
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
- engine.draw(w,h,p.f*ratio,p.cx*ratio,p.cy*ratio,p.x,p.y,p.z,p.s,p.c,p.t,p.r,fine?1:0)
- ctx.putImageData(new ImageData(new Uint8ClampedArray(engine.memory.buffer,engine.image(),w*h*4),w,h),0,0)
- $('needle').setAttribute('transform','rotate('+((cam[3]-.75747)*180/pi)+')')
+ ctx.putImageData(new ImageData(rgba,w,h),0,0)
+ proj=p
+ $('needle').setAttribute('transform','rotate('+((frame.yaw-.75747)*180/pi)+')')
  if(mode==='walk')miniMap();else pinLayout()
  if(!rendered){rendered=true;$('loader').hidden=true}
+}
+function render(fine){
+ const p=viewCam(cam)
+ if(!proj)proj=p
+ const ratio=Math.min(Math.max(1.45,window.devicePixelRatio||1),Math.sqrt(4320000/(W*H)))
+ const w=Math.max(2,Math.floor(W*ratio)),h=Math.max(2,Math.floor(H*ratio))
+ const args=[w,h,p.f*ratio,p.cx*ratio,p.cy*ratio,p.x,p.y,p.z,p.s,p.c,p.t,p.r,fine?1:0]
+ const frame={w,h,p,W,H,yaw:cam[3],revision,fine}
+ if(worker){
+  pending=frame
+  worker.postMessage({args,recycle},recycle?[recycle.buffer]:[])
+  recycle=null
+ }else{
+  engine.draw(...args)
+  present(frame,new Uint8ClampedArray(engine.memory.buffer,engine.image(),w*h*4))
+ }
 }
 function toggleDrawer(show){
  $('drawer').hidden=!show;$('places').setAttribute('aria-expanded',show)
@@ -193,6 +259,7 @@ function show(i){
  $('placeName').textContent=nameOf(item)
  $('desc').textContent=item.text
  angleIndex=0
+ magnification=1
  $('angles').replaceChildren()
  for(let [j,[name]] of (sightlines[item.k]||[]).entries()){
   let b=document.createElement('button')
@@ -216,10 +283,14 @@ function play(){
 }
 function zoom(factor){
  if(mode==='walk')return
+ if(closeUp()){
+  magnification=clamp(magnification/factor,.65,3.8)
+  redraw();return
+ }
  const next=cam.slice()
  const d=transition?.zoom?transition.to:cam[5]
- next[5]=clamp(d*factor,closeUp()?1.42:19,closeUp()?8.5:388)
- animate(next,230);transition.zoom=true;transition.to=next[5]
+ next[5]=clamp(d*factor,19,388)
+ animate(next,160);transition.zoom=true;transition.to=next[5]
 }
 function photoAt(i){
  photo=(i+photos.length)%photos.length
@@ -262,7 +333,7 @@ control('full',async()=>{try{if(document.fullscreenElement)await document.exitFu
 document.addEventListener('fullscreenchange',()=>{let active=!!document.fullscreenElement;$('full').innerHTML=ico(active?'exit':'full');$('full').title=active?'退出全螢幕':'全螢幕';$('full').setAttribute('aria-label',$('full').title)})
 // Drag, pinch, keyboard and touch controls
 function pan(dx,dy){
- let k=cam[5]/proj.f,co=cos(cam[3]),si=sin(cam[3])
+ let k=cam[5]/(proj||viewCam(cam)).f,co=cos(cam[3]),si=sin(cam[3])
  cam[0]=clamp(cam[0]-k*(dx*co+dy*si),-55,82)
  cam[2]=clamp(cam[2]-k*(dy*co-dx*si),-45,58)
 }
@@ -293,7 +364,8 @@ canvas.addEventListener('pointermove',e=>{
  if(pointers.size>=2&&mode!=='walk'){
   const other=[...pointers.values()].find(p=>p!==to)
   const dist=p=>Math.max(6,Math.hypot(p[0]-other[0],p[1]-other[1]))
-  cam[5]=clamp(cam[5]*dist(old)/dist(to),closeUp()?1.42:19,closeUp()?8.5:388);pan(dx/2,dy/2)
+  if(closeUp())magnification=clamp(magnification*dist(to)/dist(old),.65,3.8)
+  else {cam[5]=clamp(cam[5]*dist(old)/dist(to),19,388);pan(dx/2,dy/2)}
  }else if((e.shiftKey||e.buttons===2)&&mode!=='walk')pan(dx,dy)
  else rotate(dx,dy)
  redraw()
@@ -366,8 +438,14 @@ function tick(t){
   redraw()
  }
  update(dt)
- if(dirty){render(!rendered);dirty=false}
- else if(rest&&t>rest&&!transition&&!pointers.size){rest=0;render(true)}
+ if(!pending&&W&&H){
+  const settled=rest&&t>=rest&&!transition
+  if(dirty){
+   render(false)
+   dirty=false
+   if(settled)rest=t+1
+  }else if(settled){rest=0;render(true)}
+ }
  requestAnimationFrame(tick)
 }
 function resize(){
@@ -377,9 +455,9 @@ function resize(){
 window.addEventListener('resize',resize)
 async function start(){
  resize();cam=homeCam()
- const buf=await (await fetch('scene.wasm?v=3.1')).arrayBuffer()
- engine=(await WebAssembly.instantiate(buf)).instance.exports
- build(engine)
+ const buf=await (await fetch('scene.wasm?v=3.2')).arrayBuffer()
+ const [module]=await Promise.all([WebAssembly.compile(buf),document.querySelector('.brand img').decode().catch(()=>{})])
+ await initRenderer(module)
  function atLink(){
   const [code,view]=location.hash.slice(1).split('/')
   const i=stops.findIndex(p=>p.k===code)
@@ -392,7 +470,7 @@ async function start(){
  }
  window.addEventListener('hashchange',atLink)
  if(location.hash)atLink()
- rest=0;requestAnimationFrame(tick)
+ redraw();requestAnimationFrame(tick)
 }
 start().catch(err=>{
  $('loader').innerHTML='<p>無法載入立體地圖，請重新整理頁面。</p><button id="retry" class="secondary">重新載入</button><button class="secondary" id="alternate">先看校園相簿</button>'
