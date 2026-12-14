@@ -1,4 +1,4 @@
-import {build,clearPath,boundary,walls} from './world.js'
+import {build,clearPath,boundary,walls} from './world.js?v=3.1'
 const $=s=>document.getElementById(s),canvas=$('world'),ctx=canvas.getContext('2d',{alpha:false})
 const paths={
  map:'M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2z M9 3v16M15 5v16',
@@ -24,16 +24,30 @@ document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i))
 const pi=Math.PI,sin=Math.sin,cos=Math.cos,clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const stops=[
  {k:'gate',title:'高士德校門',sub:'高士德大馬路 7 號',text:'從高士德大馬路出發，抬頭可以看到 H 座的玻璃外牆。沿校門通道往前走，便會來到兩個並排的籃球場。',eye:[-15,-44,pi,-.08],view:[-15.1,6.4,-40,3.05,.12,22],pic:3},
- {k:'H',title:'綜合大樓',sub:'圖書館、培正堂與科創空間',text:'站在球場望向 H 座，橫跨立面的玻璃窗是這座大樓的特色。樓內設有圖書館、培正堂、創新科教館和 AI 創藝坊。',pin:[-7,51.4,-30],eye:[-6,8,.055,-.61],view:[-7,25,-25,.21,.29,79],pic:4},
- {k:'field',title:'大操場',sub:'籃球場與升旗區',text:'兩片紅綠相間的籃球場位於校園中央。從這裡可以望見行政大樓的紅瓦頂、B 座的拱廊和 H 座的大片玻璃窗。',pin:[-8.8,.4,-2],eye:[-15,-9,-2.22,-.178],view:[-8,1,1,-.07,1.14,53],pic:1},
- {k:'E',title:'教學大樓',sub:'創校九十五周年紀念堂',text:'E 座沿賈伯樂提督街一側延伸，面向大操場。樓內除了課室，亦有物理實驗室、地理室和樂隊排練室等學習空間。',pin:[-33,25,5],eye:[-4,2,1.82,-.34],view:[-32,12,8,1.53,.44,49]},
- {k:'D',title:'小學教學樓',sub:'高小課室與實驗室',text:'沿 E 座走到球場另一端便來到 D 座。這裡有高小課室、生物及化學實驗室，與旁邊的 B 座一起圍出一片活動空間。',pin:[-35,25,43],eye:[-23.5,24,2.42,-.52],view:[-34,11,40,2.23,.77,50]},
- {k:'B',title:'幼稚園',sub:'創校一百一十五周年紀念大樓',text:'B 座面向操場的拱廊和高窗很容易辨認。這裡設有幼稚園課室、雨天操場和顧嘉煇體育館。',pin:[-.3,27,39],eye:[-5,9,-3.04,-.32],view:[-1,12,38,-2.83,.44,54],pic:1},
- {k:'A',title:'行政大樓',sub:'前盧廉若公館',text:'這幢薄荷綠色的兩層洋樓原為盧廉若公館，現為培正中學行政大樓。沿操場看過去，留意紅瓦屋頂、白色灰塑和深色木窗。',pin:[22.5,15.5,6.5],eye:[-6.4,-2,-1.86,-.19],view:[22,6,6,-1.49,.46,44],pic:0},
- {k:'C',title:'中學教學樓',sub:'中學課室與電腦室',text:'C 座在行政大樓另一邊，面向小操場，設有中學課室及電腦室。回望兩座建築之間，還可以找到連接它們的天橋。',pin:[53,25,-17],eye:[40,2,-.63,-.45],view:[52,11,-15,.16,.54,50]}
+ {k:'lobby',title:'H 座入口',sub:'洗手台、玻璃門與玻璃房',text:'從高士德校門進來，左手邊是洗手台。沿通道走到出校門的位置，可以看到左邊的玻璃門和右邊的玻璃房。',eye:[-16.73,-42.73,-2.8,.088],view:[-14.15,1.35,-34.35,-2.824,.082,8.66],near:true},
+ {k:'H',title:'綜合大樓',sub:'圖書館、培正堂與科創空間',text:'站在操場望向 H 座，可以看到白色長柱與橫跨外牆的玻璃窗。樓內設有圖書館、培正堂、創新科教館和 AI 創藝坊。',pin:[-7,51.4,-30],eye:[-6,8,.055,-.61],view:[-7,25,-25,.21,.29,79],pic:4},
+ {k:'field',title:'大操場',sub:'籃球場與升旗區',text:'站在球場中央，沿黑色籃球架往後看，就是升旗區。國旗和區旗旁的長形樹池，也為同學提供了休息的座位。',pin:[-8.8,.4,-2],eye:[-10,-7.4,-2.41,-.224],view:[-8,1.5,3,-.045,1.218,59],pic:1},
+ {k:'E',title:'教學大樓',sub:'創校九十五周年紀念堂',text:'E 座沿賈伯樂提督街一側延伸，面向操場的一排青綠色拱廊下，種滿了花草。樓內除了課室，亦有物理實驗室、地理室和樂隊排練室等學習空間。',pin:[-33,25,5],eye:[-4,2,1.82,-.34],view:[-32,12,8,1.53,.44,49]},
+ {k:'D',title:'小學教學樓',sub:'高小課室與實驗室',text:'沿 E 座走到球場另一端便來到 D 座。這裡有高小課室、生物及化學實驗室，與旁邊的 B 座一起圍出一片活動空間。',pin:[-35,25,43],eye:[-13,22,2.419,-.397],view:[-33,12,36,2.28,.41,38]},
+ {k:'B',title:'幼稚園',sub:'創校一百一十五周年紀念大樓',text:'面向操場的 B 座有着淡黃色外牆、白色窗框和一排高窗。這裡設有幼稚園課室、雨天操場和顧嘉煇體育館。',pin:[-.3,27,39],eye:[-7.88,-3,-2.94,-.334],view:[-1,12,38,-2.83,.44,54],pic:1},
+ {k:'A',title:'行政大樓',sub:'前盧廉若公館',text:'這幢薄荷綠色的兩層洋樓原為盧廉若公館，現為培正中學行政大樓。從操場可見木百葉窗與陽台，轉到花園一面，便能看見兩層拱廊與中央山花。',pin:[22.5,15.5,6.5],eye:[-10,-8,-2.106,-.171],view:[22,6,6,-1.71,.372,42],pic:0},
+ {k:'shade',title:'A、C 座遮雨棚',sub:'從行政樓通往小操場',text:'沿着行政樓側面的斜道，抬頭可見淺色的透光頂棚。兩側的三角形金屬桁架承托着棚頂，下方的步道通往小操場。',eye:[37.46,-9.33,2.654,-.178],view:[34.74,2.71,-4.65,2.62,-.177,5.39],near:true},
+ {k:'C',title:'中學教學樓',sub:'中學課室與電腦室',text:'C 座在行政大樓另一邊，面向小操場，設有中學課室及電腦室。在小操場可以看見圍繞樹幹的圓形座椅，以及通往行政樓的遮雨棚。',pin:[53,25,-17],eye:[47,2,-.48,-.376],view:[52,11,-15,.16,.54,50]}
 ]
+const sightlines={
+ A:[['操場側',null],['花園側',[23,6.25,7,.486,.253,38],[33.5,28,.456,-.255]],['小操場側',[23,6.3,6,1.35,.392,41],[41.3,-2.6,1.964,-.246]],['紅瓦屋頂',[23,8.3,6,-1.744,.934,42]]],
+ field:[['全景',null],['升旗區',[-6.48,8.1,17.6,2.59,.093,28],[2,1.9,2.62,-.315]]],
+ lobby:[['入口',null],['洗手台',[-12.14,1.14,-37.29,-2.046,.223,3.87],[-15.66,-39.31,-2.041,.225]],['玻璃房',[-16.34,1.61,-29.33,2.461,.054,5.17],[-13.68,-33.34,2.451,.041]]]
+}
+let angleIndex=0
+function setAngle(index){
+ angleIndex=index
+ let p=stops[idx],angles=sightlines[p.k]
+ for(let [j,b] of [...$('angles').children].entries())b.setAttribute('aria-pressed',j===index)
+ cam=(angles[index][1]||p.view).slice();transition=null;redraw()
+}
 const photos=[['courtyard','行政大樓與大操場'],['field','操場旁的拱廊'],['blossom','花影下的校舍'],['entrance','H 座臨街外觀'],['arcade','從操場望向 H 座'],['history','昔日校園的噴水池']]
-const symbol=k=>k==='gate'?ico('gate'):k==='field'?ico('ball'):k
+const symbol=k=>k==='gate'||k==='lobby'?ico('gate'):k==='field'?ico('ball'):k==='shade'?ico('walk'):k
 function control(id,fn){$(id).addEventListener('click',fn)}
 stops.forEach((p,i)=>{
  let b=document.createElement('button')
@@ -60,6 +74,7 @@ function animate(target,duration=830){
  transition={from,delta,lift,start:performance.now(),duration:reduced.matches?0:duration}
  redraw()
 }
+function closeUp(){return idx>=0&&stops[idx].near&&mode!=='walk'}
 function viewCam(v){
  let [x,y,z,a,b,d]=v
  
@@ -68,10 +83,13 @@ function viewCam(v){
  if(idx!==-1&&mode!=='walk'){
   focal=Math.min(W*.928,H*1.23)
   if(mobile()&&!tiny())focal=W*.90
+  if(closeUp())focal=Math.min(W*.58,H*.82)
+  if(stops[idx].k==='field'&&angleIndex===1)focal=Math.min(W*.79,H*1.039)
+  else if(stops[idx].k==='A')focal=Math.min(W*.81,H*1.039)
  }
  let cx=W*.5,cy=H*.495
  if(idx!==-1&&mode!=='walk'){
-  if(mobile()&&!tiny())cy=H*.374
+  if(mobile()&&!tiny())cy=H*.327
   else cx=W*.5+Math.min(W*.18,tiny()?111:151)
  }
  const s=sin(a),c=cos(a),t=sin(b),r=cos(b)
@@ -87,7 +105,7 @@ function project([x,y,z]){
 function pinLayout(){
  if(mode!=='orbit'||!labels||idx!==-1)return
  const small=mobile(),safe=[]
- for(let i of [6,1,5,7,3,4,2]){
+ for(let i of [7,2,6,9,4,5,3]){
   let p=stops[i],el=p.el,[x,y]=project(p.pin)
   let stem=small?14:24
   if(p.k==='field')stem=small?13:17
@@ -127,7 +145,7 @@ function miniMap(){
 function render(fine){
  proj=viewCam(cam)
  const p=proj
- const ratio=fine?Math.min(2.4,Math.sqrt(4050000/(W*H))):Math.min(1.08,Math.sqrt(502000/(W*H)))
+ const ratio=fine?Math.min(2.4,Math.sqrt(3740000/(W*H))):Math.min(1.06,Math.sqrt(462000/(W*H)))
  const w=Math.max(2,Math.round(W*ratio)),h=Math.max(2,Math.round(H*ratio))
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  engine.draw(w,h,p.f*ratio,p.cx*ratio,p.cy*ratio,p.x,p.y,p.z,p.s,p.c,p.t,p.r,fine?1:0)
@@ -154,17 +172,18 @@ function changeMode(m){
  keys.clear();joystick=[0,0];go=null;transition=null;hint();redraw()
 }
 function overview(instant=false){
- let fromWalk=mode==='walk'
+ let fromWalk=mode==='walk'||closeUp()
  changeMode('orbit')
  if(instant||fromWalk)cam=homeCam()
  else animate(homeCam())
 }
-function enterWalk(i){
+function enterWalk(i,eye){
  changeMode('walk')
- walkPos=i;let [x,z,a,b]=stops[i].eye;cam=[x,1.75,z,a,b,0]
+ walkPos=i;let [x,z,a,b]=eye||stops[i].eye;cam=[x,1.75,z,a,b,0]
  redraw()
 }
 function show(i){
+ const wasNear=closeUp()
  if(mode==='walk')return enterWalk(i)
  toggleDrawer(false)
  idx=i;let item=stops[idx],tour=mode==='tour'
@@ -173,11 +192,18 @@ function show(i){
  $('zone').textContent=tour?'第 '+(i+1)+' 站，共 '+stops.length+' 站':item.sub
  $('placeName').textContent=nameOf(item)
  $('desc').textContent=item.text
+ angleIndex=0
+ $('angles').replaceChildren()
+ for(let [j,[name]] of (sightlines[item.k]||[]).entries()){
+  let b=document.createElement('button')
+  b.textContent=name;b.setAttribute('aria-pressed',!j);b.onclick=()=>{pause();setAngle(j)}
+  $('angles').append(b)
+ }
  $('actions').hidden=tour;$('tourButtons').hidden=!tour
  $('prev').disabled=!i;$('next').textContent=i===stops.length-1?'完成導覽':'下一站'
  $('seePhoto').hidden=item.pic===undefined
  document.querySelector('.progress div').style.width=((idx+1)*100/stops.length)+'%'
- hint();animate(item.view)
+ hint();animate(item.view,item.near||wasNear?0:830)
 }
 function pause(){
  clearInterval(auto);auto=0;$('auto').innerHTML=ico('play');$('auto').setAttribute('aria-label','自動導覽');$('auto').title='自動導覽'
@@ -192,7 +218,7 @@ function zoom(factor){
  if(mode==='walk')return
  const next=cam.slice()
  const d=transition?.zoom?transition.to:cam[5]
- next[5]=clamp(d*factor,19,388)
+ next[5]=clamp(d*factor,closeUp()?1.42:19,closeUp()?8.5:388)
  animate(next,230);transition.zoom=true;transition.to=next[5]
 }
 function photoAt(i){
@@ -206,10 +232,11 @@ function photoAt(i){
 function openGallery(i){pause();photoAt(i);$('gallery').showModal()}
 control('home',()=>overview())
 control('orbit',()=>overview())
-control('walk',()=>enterWalk(idx<0?2:idx))
+function walkSelected(){enterWalk(idx<0?3:idx,sightlines[stops[idx]?.k]?.[angleIndex]?.[2])}
+control('walk',walkSelected)
 control('tour',()=>{if(mode==='walk')cam=homeCam();changeMode('tour');show(0)})
 control('places',()=>toggleDrawer($('drawer').hidden))
-control('goWalk',()=>enterWalk(idx))
+control('goWalk',walkSelected)
 control('prev',()=>{pause();if(idx>0)show(idx-1)})
 control('next',()=>{pause();if(idx===stops.length-1)overview();else show(idx+1)})
 control('closeDetail',()=>overview())
@@ -240,8 +267,13 @@ function pan(dx,dy){
  cam[2]=clamp(cam[2]-k*(dy*co-dx*si),-45,58)
 }
 function rotate(dx,dy){
- if(mode==='walk'){
+ if(mode==='walk'||closeUp()){
+  let eye=viewCam(cam)
   cam[3]+=dx*.0048;cam[4]=clamp(cam[4]+dy*.0048,-1.25,1.18)
+  if(closeUp()){
+   let changed=viewCam(cam)
+   cam[0]+=eye.x-changed.x;cam[1]+=eye.y-changed.y;cam[2]+=eye.z-changed.z
+  }
  }else{
   cam[3]-=dx*.006;cam[4]=clamp(cam[4]+dy*.005,.13,1.53)
  }
@@ -261,7 +293,7 @@ canvas.addEventListener('pointermove',e=>{
  if(pointers.size>=2&&mode!=='walk'){
   const other=[...pointers.values()].find(p=>p!==to)
   const dist=p=>Math.max(6,Math.hypot(p[0]-other[0],p[1]-other[1]))
-  cam[5]=clamp(cam[5]*dist(old)/dist(to),19,388);pan(dx/2,dy/2)
+  cam[5]=clamp(cam[5]*dist(old)/dist(to),closeUp()?1.42:19,closeUp()?8.5:388);pan(dx/2,dy/2)
  }else if((e.shiftKey||e.buttons===2)&&mode!=='walk')pan(dx,dy)
  else rotate(dx,dy)
  redraw()
@@ -345,9 +377,21 @@ function resize(){
 window.addEventListener('resize',resize)
 async function start(){
  resize();cam=homeCam()
- const buf=await (await fetch('scene.wasm')).arrayBuffer()
+ const buf=await (await fetch('scene.wasm?v=3.1')).arrayBuffer()
  engine=(await WebAssembly.instantiate(buf)).instance.exports
  build(engine)
+ function atLink(){
+  const [code,view]=location.hash.slice(1).split('/')
+  const i=stops.findIndex(p=>p.k===code)
+  if(i<0){if(!code)overview(true);return}
+  if(view==='walk')return enterWalk(i)
+  changeMode('orbit');show(i)
+  let a=Number(view)||0
+  if(Number.isInteger(a)&&sightlines[code]?.[a])setAngle(a)
+  else {transition=null;cam=stops[i].view.slice()}
+ }
+ window.addEventListener('hashchange',atLink)
+ if(location.hash)atLink()
  rest=0;requestAnimationFrame(tick)
 }
 start().catch(err=>{

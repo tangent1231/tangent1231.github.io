@@ -72,3 +72,11 @@ dialog{width:min(calc(100% - 32px),460px);border-radius:22px;max-height:85dvh;pa
  .pin[data-key=C],.pin[data-key=E]{padding:4px;width:30px}
  .pin[data-key=C] span,.pin[data-key=E] span{display:none}
 }
+
+#angles{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0 15px}
+#angles:empty{display:none}
+#angles button{padding:7px 8px;background:#edf3fa;color:#304e6b;border-radius:9px;font-size:12px;font-weight:650}
+#angles button[aria-pressed=true]{color:#1048a7;background:#dceaff;box-shadow:inset 0 0 0 1px #90b8f5}
+#angles button:hover{background:#d3e5fe}
+.focused .air,.touring .air,.walking .air{background:linear-gradient(#edf7ff42,transparent 14%,transparent 85%,#1332521f)}
+@media(max-width:720px) {#angles{margin:8px 0 11px}#angles button{padding:7px 9px}}

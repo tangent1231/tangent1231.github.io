@@ -7,7 +7,7 @@
 <meta name="description" content="線上遊覽澳門培正中學高士德校區，俯瞰六座校舍，在球場和行政大樓之間漫步，看看校園今昔。">
 <title>澳門培正中學｜高士德校區 3D 校園導覽</title>
 <link rel="icon" href="crest.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3.1">
 </head>
 <body>
 <main id="app">
@@ -31,6 +31,7 @@
  <aside id="detail" class="skin" hidden>
    <div class="row"><span id="zone"></span><button class="min" id="closeDetail" aria-label="關閉介紹"><i data-i="x"></i></button></div>
    <h2 id="placeName"></h2><p id="desc"></p>
+   <div id="angles" aria-label="切換視角"></div>
    <div id="actions"><button class="primary" id="goWalk"><i data-i="walk"></i>到這裡漫步</button><button class="secondary" id="seePhoto"><i data-i="image"></i>看實景</button></div>
    <div id="tourButtons" hidden>
     <div class="progress"><div></div></div>
@@ -68,13 +69,13 @@
  <div class="row"><h2>遊覽指南</h2><button class="min" data-close="instructions" aria-label="關閉說明"><i data-i="x"></i></button></div>
  <section><i data-i="cube"></i><div><b>校園全景</b><p>拖動旋轉校園，滾動滑鼠或用雙指縮放。按住 Shift 拖動可平移地圖。點選地標即可近看校舍。</p></div></section>
  <section><i data-i="walk"></i><div><b>自由漫步</b><p>拖動環視，用 WASD、方向鍵或左下角搖桿行走。點選地面可向該處前進，亦可從地點清單直接前往。</p></div></section>
- <section><i data-i="route"></i><div><b>導覽路線</b><p>從高士德大馬路出發，沿八個站點認識校園。可逐站瀏覽，或按播放鍵自動前往下一站。</p></div></section>
+ <section><i data-i="route"></i><div><b>導覽路線</b><p>從高士德大馬路出發，沿十個站點認識校園。可逐站瀏覽，或按播放鍵自動前往下一站。</p></div></section>
  <button id="moreInfo" class="secondary">關於模型與資料來源</button>
 </dialog>
 <dialog id="about">
  <div class="row"><h2>關於這座校園</h2><button class="min" data-close="about" aria-label="關閉資料"><i data-i="x"></i></button></div>
  <p>澳門培正中學高士德校區<br>澳門高士德大馬路 7 號</p>
- <p>這是非官方的 3D 校園導覽。六座校舍的位置、輪廓與樓層參照公開地圖，外觀依照片重建。部分高度、窗戶、天台、植栽及鄰近街景為示意。漫步範圍限於室外及校門通道，實際通行請依校方指示。</p>
+ <p>這是非官方的 3D 校園導覽。六座校舍的位置、輪廓與樓層參照公開地圖，外觀依照片重建。行政樓另參考<a href="https://www.culturalheritage.mo/detail/99946" target="_blank" rel="noopener">澳門文化遺產網的多角度照片</a>。部分建築尺寸、校門設施、植栽和街景為示意。漫步範圍限於室外及校門通道，實際通行請依校方指示。</p>
  <h3>資料與影像</h3>
  <p>地圖資料 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>（ODbL） · <a href="https://www.openstreetmap.org/way/265433532" target="_blank" rel="noopener">校區地圖</a></p>
  <p>校徽、校園照片及沿革取自<a href="https://www.puiching.edu.mo/site/school-history/" target="_blank" rel="noopener">澳門培正中學</a>。H 座建築照片取自<a href="https://www.caa.com.mo/index.php?id=19&amp;page=project" target="_blank" rel="noopener">新域城市規劃暨工程顧問有限公司</a>。</p>
@@ -87,5 +88,5 @@
  <div class="step"><button class="min" id="backPic" aria-label="上一張"><i data-i="back"></i></button><span id="picCount"></span><button class="min" id="nextPic" aria-label="下一張"><i data-i="forward"></i></button></div>
  </div>
 </dialog>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=3.1"></script>
 </body></html>
