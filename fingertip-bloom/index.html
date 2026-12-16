@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8f2">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'">
+  <title>指尖花開 · Fingertip Bloom</title>
+  <meta name="description" content="在鏡頭前慢慢攤開手掌，讓芍藥、白蓮、粉荷與櫻花在指尖綻放。切到掌中天氣，用手勢喚來風雨、雷電和陽光。">
+  <meta property="og:title" content="指尖花開 · Fingertip Bloom">
+  <meta property="og:image" content="https://tangent1231.github.io/fingertip-bloom/assets/peony-full.webp">
+  <link rel="canonical" href="https://tangent1231.github.io/fingertip-bloom/">
+  <link rel="icon" href="./icon.svg">
+  <link rel="preload" as="image" href="./assets/peony-full.webp">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./weather.css">
+  <script type="module" src="./bloom.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.65 2.5C12.15 12.5 12 12.6 12 14M12 17v.1"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+  <symbol id="hand" viewBox="0 0 24 24"><path d="M7 13V5.8a1.55 1.55 0 0 1 3.1 0V11 3.55a1.55 1.55 0 0 1 3.1 0V11 5a1.55 1.55 0 0 1 3.1 0v7-4a1.55 1.55 0 0 1 3.1 0v7a7 7 0 0 1-7 7c-3.1 0-4.7-1.15-6.3-3.7L2.5 12a1.7 1.7 0 0 1 2.8-1.9L7 13Z"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.7 4.8Q6.7 3 8.3 4L20 11.1Q21.5 12 20 12.9L8.3 20Q6.7 21 6.7 19.2Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.3" d="M8 5.5v13m8-13v13"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="bud" viewBox="0 0 32 32"><path d="M16 3c-1 3-9 8-9 15a9 9 0 0 0 18 0c0-7-8-12-9-15Zm0 24C7 20 21 13 16 3m0 24c5-5 5-11 1-15m-1 15v3"/></symbol>
+  <symbol id="flower" viewBox="0 0 32 32"><path d="M16 27C9 20 10 12 16 5c6 7 7 15 0 22ZM11.8 15Q8 11 5 10q-1 12 11 17 12-5 11-17-3 1-6.8 5M6 19l-5-1q3 11 15 9 12 2 15-9l-5 1"/></symbol>
+</svg>
+<div class="page">
+  <header>
+    <a class="brand" href="../" aria-label="指尖花開 · 返回 Tangent 作品集"><img src="./icon.svg" width="44" height="44" alt=""><span>指尖花開<small>Fingertip Bloom</small></span></a>
+    <div class="tabs" role="group" aria-label="手勢體驗">
+      <button id="garden" aria-pressed="true">指尖花開</button>
+      <button id="nature" aria-pressed="false">掌中天氣</button>
+    </div>
+    <nav aria-label="工具">
+      <button id="guide" aria-label="操作說明" title="操作說明" aria-haspopup="dialog"><svg><use href="#help"/></svg><span>操作說明</span></button>
+      <button id="download" aria-label="儲存花箋" title="儲存花箋"><svg><use href="#save"/></svg><span>儲存花箋</span></button>
+      <button id="fullscreen" aria-label="全螢幕" title="全螢幕"><svg><use href="#expand"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <canvas id="scene" role="img" aria-label="手勢控制的山水畫" hidden></canvas>
+    <section class="intro" aria-label="手勢控制">
+      <div class="poem" hidden><h2>晴日</h2><em lang="en">Sunlight</em></div>
+      <h1 lang="en">In full<br><em>bloom.</em></h1>
+      <div class="live" hidden>
+        <video muted playsinline disablepictureinpicture aria-label="本機鏡頭預覽"></video>
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <p id="hint" role="status">攤開手掌，讓花綻放</p>
+      <button id="camera" aria-pressed="false"><svg><use href="#hand"/></svg><span>開啟手勢</span></button>
+    </section>
+    <div class="stage">
+      <div id="specimen">
+        <canvas id="bloom" width="1254" height="1254" role="img" aria-label="盛開的芍藥"></canvas>
+      </div>
+    </div>
+    <section class="label" aria-label="花種資料">
+      <div id="identity" aria-live="polite" aria-atomic="true">
+        <div class="serial" aria-hidden="true"><b>01</b><i></i>04</div>
+        <h2>芍藥</h2>
+        <p lang="la">Paeonia lactiflora</p>
+      </div>
+      <button class="circle" id="prev" aria-label="上一種花" title="上一種花"><svg><use href="#next"/></svg></button>
+      <button class="circle" id="forward" aria-label="下一種花" title="下一種花"><svg><use href="#next"/></svg></button>
+    </section>
+  </main>
+    <div class="skies" hidden role="group" aria-label="手勢對照及天氣選擇">
+      <button data-sky="sun" aria-pressed="false" aria-label="晴天 · 攤掌" title="晴天"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>晴天<small>攤掌</small></span></button>
+      <button data-sky="rain" aria-pressed="false" aria-label="下雨 · 豎食指" title="下雨"><svg viewBox="0 0 24 24"><path d="M6 14a4.4 4.4 0 0 1 0-8.7A6.3 6.3 0 0 1 17.8 7a3.6 3.6 0 0 1 .2 7M9 12l-2.2 5m6-5-3.9 9m7.5-8.2-2.8 6.5"/></svg><span>下雨<small>豎食指</small></span></button>
+      <button data-sky="storm" aria-pressed="false" aria-label="雷電 · 比 V" title="雷電"><svg viewBox="0 0 24 24"><path d="M6 15a4.4 4.4 0 0 1 0-8.7A6.3 6.3 0 0 1 17.8 8a3.6 3.6 0 0 1 .2 7M13 10l-4 6h4l-3 6 6-8h-4z"/></svg><span>雷電<small>比 V</small></span></button>
+      <button data-sky="wind" aria-pressed="false" aria-label="起風 · 橫揮" title="起風"><svg viewBox="0 0 24 24"><path d="M3 8h8a2.6 2.6 0 1 0-2.6-2.6M2 12h16a3 3 0 1 0-3-3M4 16h9a2.65 2.65 0 1 1-2.65 2.65"/></svg><span>起風<small>橫揮</small></span></button>
+      <button data-sky="clear" aria-pressed="true" aria-label="平靜 · 握拳" title="平靜"><svg viewBox="0 0 24 24"><path d="M4 8c3-4 5 2 9-1s6-1 7 0M2 13c4-4 6 2 10-1s8-1 10 0M5 18c3-3 5 2 8-1s5-1 6 0"/></svg><span>平靜<small>握拳</small></span></button>
+    </div>
+  <footer>
+    <div id="choices" role="group" aria-label="選擇花種">
+      <button aria-pressed="true"><img src="./assets/peony-thumb.webp" alt="">芍藥</button>
+      <button aria-pressed="false" aria-label="蓮花 · 白蓮"><img src="./assets/lotus-thumb.webp" alt="">白蓮</button>
+      <button aria-pressed="false" aria-label="荷花 · 粉荷"><img src="./assets/hehua-thumb.webp" alt="">粉荷</button>
+      <button aria-pressed="false"><img src="./assets/sakura-thumb.webp" alt="">櫻花</button>
+    </div>
+    <div class="timeline">
+      <button id="closeBud" aria-label="收成花苞" title="收成花苞"><svg><use href="#bud"/></svg></button>
+      <input id="progress" type="range" value="100" min="0" max="100" aria-label="開花程度">
+      <button id="openFlower" aria-label="完全綻放" title="完全綻放"><svg><use href="#flower"/></svg></button>
+      <output for="progress" aria-live="off">100%</output>
+    </div>
+    <button id="auto" aria-pressed="false"><span class="circle"><svg><use href="#play"/></svg></span><span>自動開合</span></button>
+  </footer>
+  <button id="music" hidden aria-pressed="false">
+    <svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="16.5" rx="3" ry="2.5"/></svg>
+    <span>開啟音樂</span>
+  </button>
+</div>
+<dialog aria-labelledby="how">
+  <button class="circle" id="dismiss" aria-label="關閉說明" autofocus><svg><use href="#cross"/></svg></button>
+  <img src="./icon.svg" width="42" alt="">
+  <h2 id="how">手勢玩法</h2>
+  <h3>指尖花開</h3><p>按「開啟手勢」並允許使用鏡頭。將一隻手完整放進畫面，握拳讓花合攏，慢慢張開五指讓花盛放。</p>
+  <h3>滑鼠與觸控</h3><p>在花上往上拖動讓花開，往下拖動讓花收攏。也可以直接拖動滑桿，或點花朵播放一次開合。</p>
+  <h3>掌中天氣</h3><p>攤掌移動太陽，豎起食指降雨，手舉得越高雨越大。比 V 引出閃電，張掌左右揮動起風，握拳讓湖面恢復平靜。</p><p>也能點選下方天氣，再在山水畫上拖動。音樂預設關閉。</p>
+  <h3>鍵盤</h3><p>用左右鍵切換花種，上下鍵調整開合，空格鍵暫停或繼續自動開合。</p>
+  <p class="note">手勢只在這部裝置上辨識。網頁不錄音、不上傳影像，儲存的圖片不含鏡頭畫面。</p>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<noscript>請啟用 JavaScript 來控制花朵開合。</noscript>
+</body>
+</html>

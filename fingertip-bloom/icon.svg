@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -25 50 50" fill="none" stroke="#a5415b" stroke-width="1.25">
+  <defs><path id="petal" d="M0-2C-1-7-9-12-5-19C-3-23 0-21 0-23C0-21 3-23 5-19C9-12 1-7 0-2Z"/></defs>
+  <g id="side">
+    <use href="#petal"/><use href="#petal" transform="rotate(30)"/><use href="#petal" transform="rotate(60)"/>
+  </g>
+  <use href="#side" transform="rotate(90)"/><use href="#side" transform="rotate(180)"/><use href="#side" transform="rotate(270)"/>
+  <circle r="3" fill="#a5415b"/>
+</svg>

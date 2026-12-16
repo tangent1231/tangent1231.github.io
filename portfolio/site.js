@@ -54,6 +54,9 @@
   const pages = 'https://tangent1231.github.io/';
   const github = 'https://github.com/tangent1231/';
   const items = [
+    ['bloom', 'play', pages + 'fingertip-bloom/',
+      ['指尖花開','指尖花开','Fingertip Bloom'],
+      ['攤掌讓花開，揮手讓湖面起風，比個 V 喚來閃電。','摊掌让花开，挥手让湖面起风，比个 V 唤来闪电。','Open your palm to make a peony bloom, wave for wind or make a V for lightning.']],
     ['campus', 'teach', './puiching-macau-3d/',
       ['澳門培正 3D 校園導覽', '澳门培正 3D 校园导览', 'Pui Ching in 3D'],
       ['轉動高士德校區的立體地圖，認識六座校舍。','转动高士德校区的立体地图，认识六座校舍。','Rotate the map to explore six buildings on the Costa campus.']],
@@ -107,8 +110,8 @@
       ['為演算法競賽的賽前公告和賽後回顧設計的七款版式。','为算法竞赛的赛前公告和赛后回顾设计的七款版式。','Seven layouts for programming contest announcements and recaps.']]
   ].map(([id, group, url, names, descriptions]) => ({id, group, url, names, descriptions}));
 
-  // Pair the photography entry with a wider layout at the end of the gallery.
-  const order = ['campus','shanban','film','winter','tennis','hat','guangban','fan','stitch','buffett','beat','book','tongchuang','editorial','ict','cup','photo'];
+  // Full-width features bookend the project grid.
+  const order = ['bloom','campus','shanban','film','winter','tennis','hat','guangban','fan','stitch','buffett','beat','book','tongchuang','editorial','ict','cup','photo'];
   items.sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id));
 
   const articles = [
@@ -132,7 +135,7 @@
   let filter = groups.includes(requestedGroup) ? requestedGroup : 'all';
   const saved = new Set((read('favorites') || '').split(',').filter(id => items.some(item => item.id === id)));
   const external = ' target="_blank" rel="noopener"';
-  const colorPrints = new Set(['campus','tennis','stitch','photo','film','buffett']);
+  const colorPrints = new Set(['bloom','campus','tennis','stitch','photo','film','buffett']);
   function art(item, lazy = false) {
     const ext = colorPrints.has(item.id) ? 'webp' : 'svg';
     return '<img src="./portfolio/prints/' + item.id + '.' + ext + '" alt="" draggable="false" ' + (lazy ? 'loading="lazy"' : '') + '>';
@@ -140,7 +143,7 @@
   const format = n => String(n).padStart(2,'0');
 
   // Five panels stay mounted across a drag, including one spare on each side.
-  const featured = ['tennis','stitch','shanban','winter','film','guangban','book','fan','beat','buffett','tongchuang','editorial','cup','hat','photo','ict','campus']
+  const featured = ['bloom','tennis','stitch','shanban','winter','film','guangban','book','fan','beat','buffett','tongchuang','editorial','cup','hat','photo','ict','campus']
     .map(id => items.find(item => item.id === id));
   const track = $('#track');
   let current = 0, drag = null, suppressClick = false, frame = 0, offset = 0;
@@ -375,6 +378,7 @@
   };
   const dialog = $('#finder'), input = $('#query');
   const keywords = {
+    bloom:'掌中天氣 掌中天气 下雨 雷電 雷电 颳風 刮风 晴天 手勢音樂 手势音乐 weather rain wind lightning 櫻花 樱花 芍藥 芍药 白蓮 白莲 粉荷 開花 开花 蓮花 莲花 荷花 手勢 手势 手指 鏡頭 摄像头 相機 相机 MediaPipe gesture flower hand tracking camera peony lotus sakura',
     shanban:'高二善班 S5D 善班向前 班歌 音樂 音乐 歌詞 歌词 搖滾 摇滚 播放器 rock lyrics player',
     guangban:'高二光班 S5F 這一班的名字 这一班的名字 音樂 音乐 歌詞 歌词 播放器 流行歌 班歌 c-pop lyrics player',
     tongchuang:'同窗一程 櫻花 樱花 同學 同学 音樂 音乐 播放器 班歌 歌詞 歌词 cherry blossom lyrics player',
