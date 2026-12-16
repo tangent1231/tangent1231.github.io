@@ -136,7 +136,7 @@ export function createCalyx(THREE, id, seed = 1) {
   const [base, body, light, edge] = palette.map(c => new THREE.Color(c));
   const blades = Array.from({ length: count }, (_, i) => ({
     angle: phase + TAU * i / count + (rng() - .5) * .073,
-    height: (cherry ? .205 : peony ? .301 : .157) * (.8 + rng() * .28),
+    height: (cherry ? .205 : peony ? .357 : .157) * (.8 + rng() * .28),
     reach: (cherry ? .365 : peony ? .435 : .322) * (.94 + rng() * .12),
     span: (cherry ? .39 : peony ? .743 : .79) * (.92 + rng() * .16),
     twist: (rng() - .5) * .21,
@@ -150,7 +150,7 @@ export function createCalyx(THREE, id, seed = 1) {
     blades.forEach((leaf, i) => {
       const k = open;
       const start = cherry ? -.108 : -.116;
-      const radius = cherry ? .253 : peony ? .373 : .258;
+      const radius = cherry ? .253 : peony ? .428 : .286;
       for (let j = 0; j <= rows; j++) {
         const t = j / rows;
         const arc = sin(Math.PI * t);

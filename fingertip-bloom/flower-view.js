@@ -1,16 +1,16 @@
 import * as T from './vendor/three.module.min.js';
-import { createPetals } from './flower-petals.js';
-import { createCore } from './flower-core.js';
-import { createCalyx, createTwig } from './flower-calyx.js';
+import { createPetals } from './flower-petals.js?v=2';
+import { createCore } from './flower-core.js?v=2';
+import { createCalyx, createTwig } from './flower-calyx.js?v=2';
 
 function build(id,passes){
   const root=new T.Group(), parts=[], bases=[];
   const cluster=id==='sakura';
   const layouts=cluster?[
     // Scale, attachment and independent orientation of each blossom.
-    [.66,-.115,.139,-.308,.29,-.51,-.14],
-    [.468,-.414,-.097,.232,.36,-.03,.54],
-    [.499,.445,-.022,.134,.37,1.3,-.43]
+    [.677,-.099,.315,-.286,.223,-.745,-.109],
+    [.494,-.458,-.144,.206,.322,.402,.43],
+    [.513,.47,-.042,.066,.318,1.17,-.477]
   ]:[[1,0,0,0,0,0,0]];
   layouts.forEach(([s,x,y,z,rx,ry,rz],i)=>{
     const seed=1493+4377*i+id.length*11;
@@ -85,8 +85,13 @@ export function createFlowerView(canvas){
     }
     renderer.shadowMap.autoUpdate=false;
     renderer.shadowMap.needsUpdate=changed;
-    const focusY=id==='sakura'?.13:(.41-.26*open);
-    elevation=Math.max(-1.54,Math.min(1.54,elevation+open*(id==='peony'?.17:0)));
+    const focusY=id==='sakura'?.13:(.402-(id==='peony'?.064:.147)*open);
+    // Follow the head as it opens, from the rounded flank to the flower's centre.
+    const lift=open*open*(3-2*open);
+    const aim=id==='peony'?-.61+.735*lift:id==='sakura'?0:-.30+lift*(id==='lotus'?.378:.201);
+    // Preserve the full orbit at both poles and keep dragging monotonic.
+    const limit=1.54, weight=aim*elevation<0 ? 1-(elevation/limit)**6 : 1;
+    elevation=Math.max(-limit,Math.min(limit,elevation+aim*weight));
     const distance=(id==='sakura'?5.23:id==='peony'?5.225:5.16)/zoom;
     const r=distance*Math.cos(elevation);
     camera.position.set(r*Math.sin(azimuth),focusY+distance*Math.sin(elevation),r*Math.cos(azimuth));
@@ -107,7 +112,6 @@ export function createFlowerView(canvas){
     renderer.setRenderTarget(back);
     renderer.render(scene,camera);
     passes.peeling.value=false;
-    passes.faceDepth.value=null;
     passes.nextLayer.value=back.texture;
     passes.screenSize.value.set(size,size);
     renderer.setRenderTarget(null);

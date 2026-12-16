@@ -1,4 +1,4 @@
-import { createStudio } from './flower-studio.js';
+import { createStudio } from './flower-studio.js?v=2';
 import { createMusic } from './weather-music.js?v=2';
 import { createInterpreter } from './weather-gesture.js?v=2';
 import { createWeather } from './weather.js?v=3';

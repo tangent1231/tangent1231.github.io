@@ -27,7 +27,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 ## 實作
 
 - `bloom.js` 用 Canvas 依開合比例選取單一畫格。每種花的 9 個關鍵畫面已在離線環境用 RIFE 4.25 補至 65 幀。四張 4 × 4 WebP 圖集加上盛開特寫構成一段動畫。完整圖集尚未載入時，用 9 格小圖集代替。
-- `flower-view.js` 以 Three.js 和 WebGL 2 即時繪製原創參數模型。花瓣、花蕊和花萼分別由 `flower-petals.js`、`flower-core.js` 和 `flower-calyx.js` 建立。花瓣由外至內舒展，瓣尖稍後跟上。著色器用深度剝離取得下一層的顏色，模擬花瓣透光、脈絡和柔和陰影。缺少 WebGL 2 支援時仍能使用原版。
+- `flower-view.js` 以 Three.js 和 WebGL 2 即時繪製原創參數模型。花瓣、花蕊和花萼分別由 `flower-petals.js`、`flower-core.js` 和 `flower-calyx.js` 建立。花苞的瓣緣沿橢球面搭接，綻放時外瓣先舒展，內瓣逐漸鬆開。每根花絲沿曲線生長，末端有花藥與花粉，白蓮及粉荷另有帶凹窩的蓮蓬。`flower-veins.js` 分別繪製分岔及縱向的花脈。著色器利用花脈調整凹凸與透光程度，再以深度剝離取得下一層的顏色，模擬花瓣之間的透光和陰影。缺少 WebGL 2 支援時仍能使用原版。
 - `hand.js` 與 `hand-worker.js` 按需載入 [MediaPipe Hand Landmarker](vendor/README.md)。利用手腕與指尖距離、指節長度及手掌寬度估計開合比例。
 - `weather-gesture.js` 從連續的手部關鍵點判斷姿勢和速度。山水場景由 `weather.js` 繪製，`weather-music.js` 使用 Web Audio 即時合成各種天氣的五聲音階配樂。
 - Cormorant Garamond 由 Fontsource 提供，[字體授權](assets/font-license.txt)。

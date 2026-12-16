@@ -63,7 +63,7 @@ export function createStudio({getFlower,onReady,onTap,onFail}){
     if(!view){
       spinner.hidden=false;
       try{
-        loading ||= import('./flower-view.js');
+        loading ||= import('./flower-view.js?v=2');
         const {createFlowerView}=await loading;
         if(!active)return;
         view ||= createFlowerView(canvas);
