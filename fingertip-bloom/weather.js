@@ -150,6 +150,74 @@ function lightning(c,w,h,x,y,age,seed,still) {
   c.restore();
 }
 
+// Sample the ink above each point once. Snow collects on the upper edges of
+// ridges, branches and roof tiles, leaving the undersides and lake in shadow.
+function snowCover(art){
+  const layer=document.createElement('canvas');
+  const w=layer.width=art.naturalWidth, h=layer.height=art.naturalHeight;
+  const c=layer.getContext('2d');
+  c.drawImage(art,0,0);
+  const pixels=c.getImageData(0,0,w,h), a=pixels.data;
+  const ink=new Uint8Array(w*h);
+  for(let i=0;i<ink.length;i++) ink[i]=(a[4*i]+2*a[4*i+1]+a[4*i+2])/4;
+  for(let i=0;i<ink.length;i++){
+    const light=ink[i], y=i/ink.length;
+    const water=y>.8 && i%w>w*.29 && i%w<w*.78;
+    const edge=y<.5 || water ? 0 :
+      clamp((ink[i-w]*.55+ink[i-3*w]*.3+ink[i-9*w]*.15-light)/60);
+    const wash=light+(.09+.81*edge)*(255-light);
+    a[4*i]=wash*.97-10;
+    a[4*i+1]=wash;
+    a[4*i+2]=wash*.95+21;
+  }
+  c.putImageData(pixels,0,0);
+  return layer;
+}
+
+function crystalPath(){
+  const path=new Path2D();
+  for(let i=0;i<6;i++){
+    const a=i*tau/6, x=Math.cos(a), y=Math.sin(a);
+    path.moveTo(0,0);path.lineTo(10*x,10*y);
+    for(const side of [-1,1]){
+      path.moveTo(5*x,5*y);
+      path.lineTo(7.5*x+side*2.3*y,7.5*y-side*2.3*x);
+    }
+  }
+  return path;
+}
+
+function snowfall(c,w,h,t,snow,crystal){
+  const unit=Math.max(.73,Math.min(w,h)/600);
+  const density=(82+335*snow.power)*Math.min(1,Math.sqrt(w/h)*.85);
+  c.save();
+  c.fillStyle='#fff';
+  c.strokeStyle='#fff';
+  c.lineCap='round';
+  for(let i=0;i<density;i++){
+    const p=motes[i], depth=.24+.76*p.z;
+    const fall=wrap(p.y+snow.fall*depth*(.076+.086*p.speed));
+    const sway=Math.sin(p.phase+t*(.54+.46*p.speed))*.041+.018*Math.sin(2*fall*tau+p.phase);
+    const x=wrap(p.x+depth*(snow.drift+sway))*w;
+    const y=(fall*1.06-.03)*h;
+    const radius=unit*(.66+2.4*p.z**2);
+    c.globalAlpha=(.36+.62*depth)*clamp((density-i)/9)*clamp((1-fall)*15);
+    if(p.z>.90 && p.tilt>.38){
+      const scale=unit*(.52+.69*p.speed);
+      c.save();
+      c.translate(x,y);
+      c.rotate(p.phase+t*(p.tilt-.65)*2.2);
+      c.scale(scale,scale*(.58+.42*Math.abs(Math.sin(p.phase+t))));
+      c.lineWidth=1.55;
+      c.stroke(crystal);
+      c.restore();
+    } else {
+      c.beginPath();c.arc(x,y,radius,0,tau);c.fill();
+    }
+  }
+  c.restore();
+}
+
 function wind(c,w,h,t,y,power){
   const unit=Math.max(.72,Math.min(w,h)/700);
   for(const [i,p] of motes.slice(0,52).entries()){
@@ -179,29 +247,41 @@ export function createWeather(canvas) {
   let w,h,x=.61,y=.34,age=0;
   let state={type:'sun',x,y,power:.75};
   const bolt={x,y};
+  const snow={fall:0,drift:0,cover:0,power:0};
+  let winter,crystal;
   function render() {
     const {type,power}=state;
     const storm=type==='storm', wet=storm||type==='rain';
     const imageW=Math.max(w,h*1.7778);
     c.fillStyle='#f6f2e9';c.fillRect(0,0,w,h);
     if(art.naturalWidth)c.drawImage(art,(w-imageW)*.51,0,imageW,h);
+    if(type==='snow' && art.naturalWidth && location.protocol!=='file:'){
+      if(!winter)winter=snowCover(art);
+      c.globalAlpha=.57+.43*snow.cover;
+      c.drawImage(winter,(w-imageW)*.51,0,imageW,h);
+      c.globalAlpha=1;
+    }
     if(type!=='clear'){
       const tint=c.createLinearGradient(0,0,0,h);
-      tint.addColorStop(0,({sun:'#fadc8d86',storm:'#243856fa',rain:'#789ab4fc',wind:'#9ad4e4ad'})[type]);
-      tint.addColorStop(.6,({sun:'#fff2c425',storm:'#1a3356ad',rain:'#5c81a464',wind:'#e1f3e622'})[type]);
-      tint.addColorStop(1,({sun:'#ffeeb122',storm:'#122845a6',rain:'#31587c51',wind:'#accdab20'})[type]);
+      tint.addColorStop(0,({sun:'#fadc8d86',storm:'#243856fa',rain:'#789ab4fc',wind:'#9ad4e4ad',snow:'#7794b5ed'})[type]);
+      tint.addColorStop(.6,({sun:'#fff2c425',storm:'#1a3356ad',rain:'#5c81a464',wind:'#e1f3e622',snow:'#8aafce56'})[type]);
+      tint.addColorStop(1,({sun:'#ffeeb122',storm:'#122845a6',rain:'#31587c51',wind:'#accdab20',snow:'#4276a528'})[type]);
       c.fillStyle=tint;c.fillRect(0,0,w,h);
     }
     const center=w*(.08+.84*x);
     if(type==='sun')sun(c,w,h,t,center,h*(.12+.383*y));
-    if(wet || type==='wind'){
-      c.globalAlpha=storm?.87:wet?.55:.1;
+    if(wet || type==='wind' || type==='snow'){
+      c.globalAlpha=storm?.87:wet?.55:type==='snow'?.24:.1;
       const drift=wrap(.5+travel*.025)*w;
       for(let dx of [-w,0,w])c.drawImage(tile,drift+dx,0,w,h*.65);
       c.globalAlpha=1;
     }
     if(storm)lightning(c,w,h,w*(.08+.84*bolt.x),bolt.y,age,seed,reduced.matches);
     if(wet)shower(c,w,h,t,center,power,storm);
+    if(type==='snow'){
+      if(!crystal)crystal=crystalPath();
+      snowfall(c,w,h,t,snow,crystal);
+    }
     if(type==='wind')wind(c,w,h,travel,y,power);
   }
   function fit(){
@@ -221,6 +301,13 @@ export function createWeather(canvas) {
       travel+=dt*(state.type==='wind'?dir*(.45+state.power*2):.45);
       x+=(state.x-x)*(1-Math.exp(-dt*15));
       y+=(state.y-y)*(1-Math.exp(-dt*15));
+      if(state.type==='snow'){
+        // Integrate speed so moving a hand changes course without jumps.
+        snow.power+=(state.power-snow.power)*(1-Math.exp(-dt*7));
+        snow.drift+=dt*(x-.5)*.32;
+        snow.fall+=dt*(.68+snow.power*.56);
+        snow.cover=clamp(snow.cover+dt*(.05+.14*snow.power));
+      }
       render();
     }
     raf=requestAnimationFrame(animate);
@@ -247,6 +334,11 @@ export function createWeather(canvas) {
     resume();
   }
   function apply(next){
+    if(next.type==='snow'){
+      if(state.type!=='snow')snow.cover=0;
+      if(state.type!=='snow'||reduced.matches)snow.power=next.power;
+      if(reduced.matches){snow.drift=(next.x-.5)*.32;snow.cover=next.power;}
+    }
     if(next.type==='wind' && Math.abs(next.x-state.x)>.012)dir=Math.sign(next.x-state.x);
     if(next.strike){age=0;seed++;bolt.x=next.x;bolt.y=next.y;}
     state=next;

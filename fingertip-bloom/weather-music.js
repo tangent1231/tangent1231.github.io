@@ -1,4 +1,4 @@
-// Five modal sketches share D E F# A B. A weather change can let the previous
+// Six modal sketches share D E F# A B. A weather change can let the previous
 // notes ring out without clashing with the new tonic. Each slot is an eighth.
 const modes = {
   clear: {
@@ -21,6 +21,11 @@ const modes = {
     lines: [[7,null,5,3,null,1], [4,3,null,1,null,3],
             [5,null,4,2,0,null], [3,1,null,0,null,null]]
   },
+  snow: {
+    bpm: 62, root: 2, voice: 'crystal', bass: [0, -2, -3, 0],
+    lines: [[5,null,8,7,null,5], [4,null,3,1,null,null],
+            [3,5,null,6,null,4], [3,null,1,0,null,null]]
+  },
   storm: {
     bpm: 58, root: 1, voice: 'wood', bass: [0, -2, 1, 0],
     lines: [[3,null,null,5,4,null,0,null], [2,null,1,null,null,0,-2,null],
@@ -39,6 +44,7 @@ const voices = {
   zither: [[1,1,1], [2.002,.42,.65], [3.01,.18,.4], [4.02,.06,.18]],
   flute:  [[1,1,1], [2,.12,.8], [3,.065,.65]],
   drops:  [[1,1,1], [2.71,.16,.28], [4.18,.065,.13]],
+  crystal:[[1,1,1], [2.004,.19,.58], [3.016,.08,.35], [5.94,.045,.13]],
   wood:   [[1,1,1], [1.997,.37,.74], [3.08,.2,.38]],
   bass:   [[1,1,1], [2,.34,.72], [3,.12,.5]]
 };
@@ -121,7 +127,8 @@ function ensemble(ctx) {
   }
   function schedule(type, power) {
     const {bpm, root, voice, bass, lines} = modes[type];
-    const interval = 30 / (bpm * (.96 + .08 * power));
+    const snow = type === 'snow';
+    const interval = 30 / (bpm * (snow ? .87 + .29 * power : .96 + .08 * power));
     next = Math.max(next, ctx.currentTime + .006);
     while (next < ctx.currentTime + .14) {
       const line = lines[bar % 4], degree = line[step], t = next;
@@ -129,17 +136,22 @@ function ensemble(ctx) {
       const velocity = (.74 + power * .26) * (step === 0 ? 1 : .86);
       if (!step) {
         const base = root + bass[bar % 4] - 5;
-        note('bass', base, t, .116, 3.6, -.14);
+        note('bass', base, t, snow ? .072 : .116, 3.6, -.14);
         note('silk', base + 3, t + .048, .061, 3.1, .18);
         if (type === 'wind') air(t, 580 + 330 * power, .025, 3.5);
         if (type === 'rain' || type === 'storm') air(t, 2800, .009 + power * .007, 3.8);
       }
       if (degree !== null) {
         const n = root + degree;
-        const level = voice === 'drops' ? .076 : voice === 'flute' ? .104 : .12;
-        const duration = voice === 'drops' ? 1.35 : voice === 'flute' ? 2.3 : 2.8;
-        const pan = voice === 'drops' ? .42 * Math.sin(bar * 7 + step * 4) : .08;
+        const level = snow ? .084 : voice === 'drops' ? .076 : voice === 'flute' ? .104 : .12;
+        const duration = snow ? 3.9 : voice === 'drops' ? 1.35 : voice === 'flute' ? 2.3 : 2.8;
+        const pan = snow ? .27 * Math.cos(bar * 3 + step) :
+          voice === 'drops' ? .42 * Math.sin(bar * 7 + step * 4) : .08;
         note(voice, n, t, level * velocity, duration, pan);
+        // A second music-box tine gradually comes forward in heavier snow.
+        if (snow && power > .28 && line[step + 1] === null) {
+          note('crystal', n + 3, t + interval * .57, .041 * (power - .28), 2.5, -pan);
+        }
         // The second phrase has a trailing response in a different register.
         if (answer && line[step + 1] === null && step < line.length - 1) {
           note('silk', n + (degree > 4 ? -5 : 3), t + interval * .84, .052, 2.1, -.32);

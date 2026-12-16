@@ -1,6 +1,6 @@
-import { createMusic } from './weather-music.js';
-import { createInterpreter } from './weather-gesture.js';
-import { createWeather } from './weather.js';
+import { createMusic } from './weather-music.js?v=2';
+import { createInterpreter } from './weather-gesture.js?v=2';
+import { createWeather } from './weather.js?v=2';
 import { createTracker } from './hand.js';
 
 const $ = s => document.querySelector(s);
@@ -34,6 +34,7 @@ const stories = {
   sun:['晴日','Sunlight','攤開手掌，移動陽光'],
   rain:['聽雨','Rainfall','豎起食指，舉高加大雨勢'],
   storm:['驚雷','Lightning','比出 V 字，引來閃電'],
+  snow:['飛雪','Snowfall','伸中間三指，越高雪越大'],
   wind:['起風','Breeze','攤掌橫揮，帶動風向'],
   clear:['風止','Stillness','握拳讓湖面恢復平靜']
 };
@@ -43,6 +44,10 @@ function soundOff(){
   musicOn=false;
   $('#music').setAttribute('aria-pressed','false');
   $('#music span').textContent='開啟音樂';
+}
+function setHash(hash){
+  if(location.protocol!=='file:' && location.hash!==hash)
+    history.replaceState(null,'',location.pathname+location.search+hash);
 }
 $('#music').onclick = async () => {
   if (musicOn) return soundOff();
@@ -64,6 +69,7 @@ function tellSky(event) {
   if (strike) thunderAt=now;
   if(type!==climate) {
     climate=type;
+    setHash(type==='snow'?'#snow':'#weather');
     $('.page').dataset.skyMode=type;
     const [zh,en,instruction]=stories[type];
     $('.poem h2').textContent=zh;
@@ -78,14 +84,13 @@ function tellSky(event) {
 function summon(type,x=.62,y=.36,power=.8,strike=type==='storm'){
   tellSky({type,x,y,power,strike});
 }
-function switchView(enabled) {
+function switchView(enabled,initial='sun') {
   if(enabled===nature)return;
   if(!gesture) setMode('manual');
   if (gesture) target = level;
   interpreter.reset();
   nature=enabled;
   $('.page').classList.toggle('nature',nature);
-  if(location.protocol!=='file:') history.replaceState(null,'',location.pathname+location.search+(nature?'#weather':''));
   for(const el of [scene,$('.skies'),$('.poem'),$('#music')])el.hidden=!enabled;
   $('#garden').setAttribute('aria-pressed',String(!enabled));
   $('#nature').setAttribute('aria-pressed',String(enabled));
@@ -95,8 +100,9 @@ function switchView(enabled) {
   $('#download').setAttribute('aria-label',label);
   weather.show(enabled);
   climate='';
-  if(enabled) summon('sun');
+  if(enabled) summon(initial);
   else {
+    setHash('');
     soundOff();
     status('攤開手掌，讓花綻放');
   }
@@ -484,8 +490,14 @@ function saveArtwork(card,name) {
   });
 };
 
-if (location.hash === '#weather') switchView(true);
-window.addEventListener('hashchange',()=>switchView(location.hash==='#weather'));
+function followLink(){
+  const snow=location.hash==='#snow';
+  const initial=snow?'snow':'sun';
+  if(nature && (snow || location.hash==='#weather'))summon(initial);
+  else switchView(snow || location.hash==='#weather',initial);
+}
+followLink();
+window.addEventListener('hashchange',followLink);
 window.addEventListener('pagehide',soundOff);
 preload(flowers[0]);
 for (const flower of flowers.slice(1)) preload(flower);

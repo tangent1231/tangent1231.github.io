@@ -15,6 +15,10 @@ function classify(p, openness) {
   // Foreshortening can make a folded thumb look far from the index joint.
   if (openness < .12 && !index && !middle) return 'clear';
   if (index && middle && ring && little) return 'sun';
+  // The pinky must curl back toward the palm. Allow a dead zone between
+  // a V, three raised fingers and an open palm while a finger is unfolding.
+  if (index && middle && ring && !little && d(0,20)<d(0,18)+.08*palm &&
+      d(0,16)>d(0,14)+.18*palm) return 'snow';
   if (!ring && !little) {
     if (index && middle && d(8,12) > Math.max(.3*palm, 1.18*d(5,9))) return 'storm';
     if (index && !middle && p[8].y < p[5].y-.15*palm) return 'rain';
@@ -60,7 +64,8 @@ export function createInterpreter() {
     const dt = now-previous;
     previous = now;
     let type = classify(p,frame.openness);
-    const focus = type==='storm' ? [8,12] : type==='rain' ? [8] : [0,5,9,13,17];
+    const focus = type==='snow' ? [8,12,16] : type==='storm' ? [8,12] :
+      type==='rain' ? [8] : [0,5,9,13,17];
     const mean = axis => focus.reduce((sum,i) => sum+p[i][axis],0)/focus.length;
     const x = clamp(1-mean('x')), y = clamp(mean('y'));
     if (type==='sun') {

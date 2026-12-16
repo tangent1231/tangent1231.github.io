@@ -378,7 +378,7 @@
   };
   const dialog = $('#finder'), input = $('#query');
   const keywords = {
-    bloom:'掌中天氣 掌中天气 下雨 雷電 雷电 颳風 刮风 晴天 手勢音樂 手势音乐 weather rain wind lightning 櫻花 樱花 芍藥 芍药 白蓮 白莲 粉荷 開花 开花 蓮花 莲花 荷花 手勢 手势 手指 鏡頭 摄像头 相機 相机 MediaPipe gesture flower hand tracking camera peony lotus sakura',
+    bloom:'掌中天氣 掌中天气 下雪 飛雪 飞雪 雪花 snow snowfall 下雨 雷電 雷电 颳風 刮风 晴天 手勢音樂 手势音乐 weather rain wind lightning 櫻花 樱花 芍藥 芍药 白蓮 白莲 粉荷 開花 开花 蓮花 莲花 荷花 手勢 手势 手指 鏡頭 摄像头 相機 相机 MediaPipe gesture flower hand tracking camera peony lotus sakura',
     shanban:'高二善班 S5D 善班向前 班歌 音樂 音乐 歌詞 歌词 搖滾 摇滚 播放器 rock lyrics player',
     guangban:'高二光班 S5F 這一班的名字 这一班的名字 音樂 音乐 歌詞 歌词 播放器 流行歌 班歌 c-pop lyrics player',
     tongchuang:'同窗一程 櫻花 樱花 同學 同学 音樂 音乐 播放器 班歌 歌詞 歌词 cherry blossom lyrics player',
