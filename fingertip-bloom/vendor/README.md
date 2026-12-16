@@ -15,3 +15,7 @@ fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1  hand_landmarke
 4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb  vision_wasm_internal.js
 f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7  vision_wasm_internal.wasm
 ```
+
+## 3D flower renderer
+
+[Three.js r170](https://www.npmjs.com/package/three/v/0.170.0) is distributed under the [MIT license](three-LICENSE.txt). The unmodified build/three.module.min.js module loads from this site only when the 3D or comparison view is opened.

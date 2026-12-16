@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fbf8f2">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'self'">
   <title>指尖花開 · Fingertip Bloom</title>
-  <meta name="description" content="在鏡頭前慢慢攤開手掌，讓芍藥、白蓮、粉荷與櫻花在指尖綻放。切到掌中天氣，用手勢喚來風雨、雷電、飛雪和陽光。">
+  <meta name="description" content="在鏡頭前慢慢攤開手掌，讓芍藥、白蓮、粉荷與櫻花在指尖綻放。轉動 3D 花朵，對照原版觀察花瓣舒展。切到掌中天氣，用手勢喚來風雨、雷電、飛雪和陽光。">
   <meta property="og:title" content="指尖花開 · Fingertip Bloom">
   <meta property="og:image" content="https://tangent1231.github.io/fingertip-bloom/assets/peony-full.webp">
   <link rel="canonical" href="https://tangent1231.github.io/fingertip-bloom/">
@@ -14,7 +14,8 @@
   <link rel="preload" as="image" href="./assets/peony-full.webp">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./weather.css?v=2">
-  <script type="module" src="./bloom.js?v=3"></script>
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./bloom.js?v=4"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -35,6 +36,7 @@
     <a class="brand" href="../" aria-label="指尖花開 · 返回 Tangent 作品集"><img src="./icon.svg" width="44" height="44" alt=""><span>指尖花開<small>Fingertip Bloom</small></span></a>
     <div class="tabs" role="group" aria-label="手勢體驗">
       <button id="garden" aria-pressed="true">指尖花開</button>
+      <button id="studio" aria-pressed="false">3D 花朵</button>
       <button id="nature" aria-pressed="false">掌中天氣</button>
     </div>
     <nav aria-label="工具">
@@ -56,9 +58,25 @@
       <button id="camera" aria-pressed="false"><svg><use href="#hand"/></svg><span>開啟手勢</span></button>
     </section>
     <div class="stage">
+      <div class="original-caption caption" hidden>原版 <em>Original</em></div>
       <div id="specimen">
         <canvas id="bloom" width="1254" height="1254" role="img" aria-label="盛開的芍藥"></canvas>
       </div>
+      <div id="modelSpace" hidden>
+        <div class="caption"><span>3D 模型</span> <em>Interactive</em></div>
+        <canvas id="model" width="1" height="1" role="img" aria-label="立體花朵" tabindex="0" aria-describedby="orbitTip"></canvas>
+        <p id="preparing" role="status">正在準備 3D 花朵…</p>
+      </div>
+    </div>
+    <div id="modelTools" hidden>
+      <p id="orbitTip">拖曳轉動，滾輪或雙指縮放</p>
+      <div class="orbit" role="group" aria-label="調整模型視角">
+        <button id="far" aria-label="縮小" title="縮小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="near" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button id="resetView" aria-label="重設視角" title="重設視角"><svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.7 7M4 4v6h6"/></svg></button>
+        <button id="turn" aria-label="自動旋轉" aria-pressed="false" title="自動旋轉"><svg viewBox="0 0 24 24"><path d="M7 16c-3-.8-5-2.2-5-4 0-2.6 4.5-4.8 10-4.8S22 9.4 22 12c0 2.4-4.1 4.6-9.3 4.75M15.5 13.5l-3.1 3.2 3.1 3.2M12 3v9"/></svg></button>
+      </div>
+      <button id="compare"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M12 5v14"/></svg><span>只看 3D</span></button>
     </div>
     <section class="label" aria-label="花種資料">
       <div id="identity" aria-live="polite" aria-atomic="true">
@@ -104,6 +122,7 @@
   <h2 id="how">手勢玩法</h2>
   <h3>指尖花開</h3><p>按「開啟手勢」並允許使用鏡頭。將一隻手完整放進畫面，握拳讓花合攏，慢慢張開五指讓花盛放。</p>
   <h3>滑鼠與觸控</h3><p>在花上往上拖動讓花開，往下拖動讓花收攏。也可以直接拖動滑桿，或點花朵播放一次開合。</p>
+  <h3>3D 花朵</h3><p>原版和 3D 模型共用同一個開花程度。拖曳模型可轉動視角，用雙指或滾輪縮放。選「只看 3D」可近看花脈。點一下模型，或按「自動開合」，可觀察花瓣逐層舒展。</p>
   <h3>掌中天氣</h3><p>攤掌移動太陽，豎起食指降雨，比 V 引出閃電。張掌左右揮動起風，握拳讓湖面恢復平靜。</p>
   <p>伸出食指、中指、無名指，收起小指就會下雪。左右移動能改變飄雪方向。手舉得越高，雨或雪就越大。</p>
   <p>也能點選下方天氣，再在山水畫上拖動。音樂預設關閉。</p>

@@ -1,3 +1,4 @@
+import { createStudio } from './flower-studio.js';
 import { createMusic } from './weather-music.js?v=2';
 import { createInterpreter } from './weather-gesture.js?v=2';
 import { createWeather } from './weather.js?v=3';
@@ -84,32 +85,67 @@ function tellSky(event) {
 function summon(type,x=.62,y=.36,power=.8,strike=type==='storm'){
   tellSky({type,x,y,power,strike});
 }
-function switchView(enabled,initial='sun') {
-  if(enabled===nature)return;
-  if(!gesture) setMode('manual');
-  if (gesture) target = level;
-  interpreter.reset();
-  nature=enabled;
-  $('.page').classList.toggle('nature',nature);
-  for(const el of [scene,$('.skies'),$('.poem'),$('#music')])el.hidden=!enabled;
-  $('#garden').setAttribute('aria-pressed',String(!enabled));
-  $('#nature').setAttribute('aria-pressed',String(enabled));
-  const label=enabled?'儲存風景':'儲存花箋';
+let screenMode='garden';
+// A direct link previews one opening. Switching tabs in an ongoing session
+// keeps the selected flower and current gesture or slider position intact.
+let previewBloom=!reduced.matches && ['#3d','#compare'].includes(location.hash);
+if(previewBloom)level=target=.045;
+
+const studio=createStudio({
+  getFlower:()=>({id:flowers[current].id,name:flowers[current].name,level}),
+  onReady:()=>{
+    if(previewBloom && mode==='manual' && level===.045)togglePlay(true);
+    previewBloom=false;
+  },
+  onTap:()=>togglePlay(true),
+  onFail:()=>{
+    switchView('garden');
+    notice('3D 模型未能載入，已返回原版。請檢查網絡與 WebGL 2 支援。');
+  }
+});
+function switchView(next,initial='sun') {
+  if(next===screenMode)return;
+  const wasNature=nature;
+  const model=next==='compare'||next==='3d';
+  const split=next==='compare';
+  if(!model && previewBloom){
+    previewBloom=false;
+    if(level===.045 && mode==='manual'){level=target=1;paint();}
+  }
+  screenMode=next;
+  nature=next==='weather';
+  if(wasNature!==nature){
+    if(!gesture)setMode('manual');
+    else target=level;
+    interpreter.reset();
+    climate='';
+  }
+  const page=$('.page');
+  page.classList.toggle('nature',nature);
+  page.classList.toggle('studio',model);
+  page.classList.toggle('split',split);
+  for(const el of [scene,$('.skies'),$('.poem'),$('#music')])el.hidden=!nature;
+  $('#garden').setAttribute('aria-pressed',String(!nature&&!model));
+  $('#studio').setAttribute('aria-pressed',String(model));
+  $('#nature').setAttribute('aria-pressed',String(nature));
+  const label=nature?'儲存風景':split?'儲存對比':'儲存花箋';
   $('#download span').textContent=label;
   $('#download').title=label;
   $('#download').setAttribute('aria-label',label);
-  weather.show(enabled);
-  climate='';
-  if(enabled) summon(initial);
+  studio.show(model,split);
+  if(wasNature!==nature)weather.show(nature);
+  if(nature)summon(initial);
   else {
-    setHash('');
-    soundOff();
+    setHash(model?'#'+next:'');
+    if(wasNature)soundOff();
     status('攤開手掌，讓花綻放');
   }
   if(gesture)status('請將整隻手放進畫面');
 }
-$('#garden').onclick=()=>switchView(false);
-$('#nature').onclick=()=>switchView(true);
+$('#garden').onclick=()=>switchView('garden');
+$('#studio').onclick=()=>switchView(screenMode==='3d'?'3d':'compare');
+$('#compare').onclick=()=>switchView(screenMode==='compare'?'3d':'compare');
+$('#nature').onclick=()=>switchView('weather');
 for(const sky of skies) sky.onclick=()=>summon(sky.dataset.sky);
 
 let touch;
@@ -164,15 +200,13 @@ function loadMotion(flower) {
   }
 }
 function paint() {
+  studio.schedule();
   const flower = flowers[current];
-  if (!flower.atlas && !(flower.macro && Math.round(level*64) === 64)) {
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    return;
-  }
+
   const size = Math.round(level*64) === 64 ? 1254 : 600;
   if (canvas.width !== size) canvas.width = canvas.height = size;
   ctx.clearRect(0,0,size,size);
-  draw(ctx,flower,level,0,0,size);
+  if(flower.atlas || (flower.macro && size===1254))draw(ctx,flower,level,0,0,size);
 
   const pct = Math.round(level * 100);
   if (pct !== lastPct) {
@@ -450,16 +484,35 @@ document.addEventListener('fullscreenchange', () => {
 
 // Only render artwork. Keep camera frames in the preview.
 $('#download').onclick = async () => {
+  await document.fonts.ready;
   if(nature) return saveArtwork(scene,'掌中天氣-'+stories[climate][0]);
   const flower = flowers[current], stage = Math.round(level*64)/64;
-  if (!flower.atlas && !(stage === 1 && flower.macro)) return notice('花朵載入中，請稍後再試。');
-  await document.fonts.ready;
+  const model=screenMode==='3d'||screenMode==='compare';
+  const liveModel=model && studio.capture();
+  if (model && !liveModel) return notice('3D 花朵載入中，請稍後再試。');
+  if (screenMode!=='3d' && !flower.atlas && !(stage === 1 && flower.macro)) return notice('花朵載入中，請稍後再試。');
+  if(screenMode==='compare'){
+    const pair=document.createElement('canvas');
+    pair.width=2400;pair.height=1440;
+    const c=pair.getContext('2d');
+    c.fillStyle='#fbf8f2';c.fillRect(0,0,2400,1440);
+    c.textAlign='center';c.font='54px "Songti TC",serif';
+    c.fillStyle='#a4435a';
+    c.fillText(flower.name+'   ·   '+Math.round(level*100)+'%',1200,102);
+    c.font='39px "Songti TC",serif';c.fillStyle='#66534f';
+    c.fillText('原版',600,1350);c.fillText('3D 模型',1800,1350);
+    c.fillStyle='#dfd8ce';c.fillRect(1199,174,2,1060);
+    draw(c,flower,level,52,157,1096);
+    c.drawImage(liveModel,1252,157,1096,1096);
+    return saveArtwork(pair,'指尖花開-'+flower.name+'-3D對比');
+  }
   const card = document.createElement('canvas');
   card.width = 1440;
   card.height = 1800;
   const c = card.getContext('2d');
   const ink = '#423433', rose = '#a4435a';
-  draw(c,flower,stage,86,205,1268);
+  if(liveModel)c.drawImage(liveModel,86,205,1268,1268);
+  else draw(c,flower,stage,86,205,1268);
   c.globalCompositeOperation = 'destination-over';
   c.fillStyle = '#fbf8f2';
   c.fillRect(0,0,1440,1800);
@@ -477,7 +530,7 @@ $('#download').onclick = async () => {
   c.fillText(flower.name,720,1570);
   c.font = 'italic 48px Cormorant, serif';
   c.fillText(flower.latin,720,1650);
-  saveArtwork(card,'指尖花開-'+flower.name);
+  saveArtwork(card,'指尖花開-'+flower.name+(liveModel?'-3D':''));
 };
 function saveArtwork(card,name) {
   card.toBlob(blob => {
@@ -491,10 +544,12 @@ function saveArtwork(card,name) {
 };
 
 function followLink(){
-  const snow=location.hash==='#snow';
-  const initial=snow?'snow':'sun';
-  if(nature && (snow || location.hash==='#weather'))summon(initial);
-  else switchView(snow || location.hash==='#weather',initial);
+  const hash=location.hash.slice(1);
+  if(hash==='snow'||hash==='weather'){
+    const initial=hash==='snow'?'snow':'sun';
+    if(nature)summon(initial);
+    else switchView('weather',initial);
+  }else switchView(hash==='3d'||hash==='compare'?hash:'garden');
 }
 followLink();
 window.addEventListener('hashchange',followLink);
