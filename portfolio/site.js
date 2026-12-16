@@ -18,6 +18,8 @@
     play: ['互動體驗','互动体验','Interactive'],
     teach: ['課堂','课堂','Teaching'],
     tools: ['創作工具','创作工具','Tools'],
+    music: ['音樂','音乐','Music'],
+    locked: ['需密碼','需密码','Password required'],
     photography: ['攝影','摄影','Photography'],
     saved: ['我的收藏','我的收藏','Favorites'],
     add: ['加入收藏','加入收藏','Add to favorites'],
@@ -55,9 +57,15 @@
     ['campus', 'teach', './puiching-macau-3d/',
       ['澳門培正 3D 校園導覽', '澳门培正 3D 校园导览', 'Pui Ching in 3D'],
       ['轉動高士德校區的立體地圖，認識六座校舍。','转动高士德校区的立体地图，认识六座校舍。','Rotate the map to explore six buildings on the Costa campus.']],
+    ['shanban', 'music', pages + 'shanban-s5d-player/',
+      ['善班向前','善班向前','Shan Class Rocks'],
+      ['高二善班的搖滾班歌，跟著鼓點看歌詞。','高二善班的摇滚班歌，跟着鼓点看歌词。','Follow the lyrics to S5D’s rock anthem.']],
     ['hat', 'play', pages + 'sorting-hat/',
       ['魔法學院分院測驗','魔法学院分院测试','The Sorting Hat'],
       ['回答幾個小問題，看看魔法帽會送你去哪個學院。','回答几个小问题，看看魔法帽会送你去哪个学院。','Answer a few questions and let the hat choose your house.']],
+    ['guangban', 'music', pages + 'guangban-s5f-player/',
+      ['這一班的名字','这一班的名字','The Name of Our Class'],
+      ['一首寫給高二光班的華語流行歌，配上同步歌詞。','一首写给高二光班的华语流行歌，配上同步歌词。','A Mandarin pop song for S5F with lyrics that follow the music.']],
     ['fan', 'play', pages + 'zhenhuan-quiz/',
       ['宮中二十問','宫中二十问','Twenty Questions at Court'],
       ['走進《甄嬛傳》的後宮，看看你最像哪個角色。','走进《甄嬛传》的后宫，看看你最像哪个角色。','Find your character match in Empresses in the Palace.']],
@@ -73,12 +81,21 @@
     ['stitch', 'play', pages + 'embroidery-atelier/',
       ['一針一葉','一针一叶','Embroidery Atelier'],
       ['選好繡線的顏色，拖動繡針，一針一針繡出花葉。','选好绣线的颜色，拖动绣针，一针一针绣出花叶。','Pick a thread color and guide the needle from stitch to stitch.']],
+    ['beat', 'tools', github + 'color-beat-film',
+      ['色彩卡點影片生成器','色彩卡点视频生成器','Color Beat Film'],
+      ['讓黑白照片隨著音樂節拍，一種顏色接一種顏色地亮起。','让黑白照片随着音乐节拍，一种颜色接一种颜色地亮起。','Bring the color back to a black-and-white photo, one beat at a time.']],
     ['book', 'play', pages + 'answer-book/',
       ['答案之書','答案之书','The Book of Answers'],
       ['在心裡想一個問題，再從 500 則雙語答案裡翻一頁。','在心里想一个问题，再从 500 则双语答案里翻一页。','Hold a question in mind and turn to one of 500 bilingual answers.']],
     ['photo', 'photography', 'https://tangent1231.media/photo.html',
       ['鏡頭下的人與風景','镜头下的人与风景','People and Places'],
       ['翻看我用 Canon R6 Mark II 拍下的人像和風景。','翻看我用 Canon R6 Mark II 拍下的人像和风景。','Browse my portraits and landscapes shot on a Canon R6 Mark II.']],
+    ['tongchuang', 'music', pages + 'tongchuang-player/',
+      ['同窗一程','同窗一程','Our Time Together'],
+      ['在飄落的櫻花間，邊聽歌邊重溫同窗時光。','在飘落的樱花间，边听歌边重温同窗时光。','Follow the lyrics through a shower of cherry blossoms.']],
+    ['buffett', 'teach', pages + 'warren-buffett-memorial/',
+      ['巴菲特人物特輯','巴菲特人物特辑','Warren Buffett in Profile'],
+      ['沿著互動年表，從新聞剪報讀巴菲特的人生故事。','沿着互动年表，从新闻剪报读巴菲特的人生故事。','Explore Warren Buffett’s life through a timeline and newspaper clippings.']],
     ['editorial', 'tools', github + 'wechat-editorial',
       ['微信公眾號排版工具','微信公众号排版工具','WeChat Editorial'],
       ['從 12 款版式中選一款，編排公眾號圖文。','从 12 款版式中选一款，编排公众号图文。','Lay out an illustrated WeChat article with one of 12 templates.']],
@@ -89,6 +106,10 @@
       ['Universal Cup 賽事排版','Universal Cup 赛事排版','Universal Cup Editorial'],
       ['為演算法競賽的賽前公告和賽後回顧設計的七款版式。','为算法竞赛的赛前公告和赛后回顾设计的七款版式。','Seven layouts for programming contest announcements and recaps.']]
   ].map(([id, group, url, names, descriptions]) => ({id, group, url, names, descriptions}));
+
+  // Pair the photography entry with a wider layout at the end of the gallery.
+  const order = ['campus','shanban','film','winter','tennis','hat','guangban','fan','stitch','buffett','beat','book','tongchuang','editorial','ict','cup','photo'];
+  items.sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id));
 
   const articles = [
     ['2022-03-18','./2022/03/18/图解HTTP/', ['讀書筆記《圖解 HTTP》（一）','读书笔记《图解 HTTP》（一）','Reading Graphic HTTP, Part 1']],
@@ -106,14 +127,20 @@
   const locale = languages.includes(localeQuery) ? localeQuery : read('language');
   let lang = Math.max(0, languages.indexOf(locale));
   const t = key => copy[key][lang];
-  let filter = 'all';
+  const groups = ['all','play','teach','music','tools','photography','saved'];
+  const requestedGroup = new URLSearchParams(location.search).get('category');
+  let filter = groups.includes(requestedGroup) ? requestedGroup : 'all';
   const saved = new Set((read('favorites') || '').split(',').filter(id => items.some(item => item.id === id)));
   const external = ' target="_blank" rel="noopener"';
-  const art = (item, lazy = false) => '<img src="./portfolio/art/' + item.id + '.webp" alt="" draggable="false" ' + (lazy ? 'loading="lazy"' : '') + '>';
+  const colorPrints = new Set(['campus','tennis','stitch','photo','film','buffett']);
+  function art(item, lazy = false) {
+    const ext = colorPrints.has(item.id) ? 'webp' : 'svg';
+    return '<img src="./portfolio/prints/' + item.id + '.' + ext + '" alt="" draggable="false" ' + (lazy ? 'loading="lazy"' : '') + '>';
+  }
   const format = n => String(n).padStart(2,'0');
 
   // Five panels stay mounted across a drag, including one spare on each side.
-  const featured = ['tennis','stitch','book','winter','hat','film','photo','fan','ict','editorial','cup','campus']
+  const featured = ['tennis','stitch','shanban','winter','film','guangban','book','fan','beat','buffett','tongchuang','editorial','cup','hat','photo','ict','campus']
     .map(id => items.find(item => item.id === id));
   const track = $('#track');
   let current = 0, drag = null, suppressClick = false, frame = 0, offset = 0;
@@ -134,7 +161,7 @@
     wanted.forEach((i, j) => {
       const item = featured[i], n = j - 2;
       if (!panels.has(i)) {
-        const panel = track.querySelector('a:not([data-panel])') || document.createElement('a');
+        const panel = (n === 0 && track.querySelector('a:not([data-panel])')) || document.createElement('a');
         panel.className = 'slide';
         panel.dataset.panel = i;
         if (!panel.firstElementChild) panel.innerHTML = art(item);
@@ -145,6 +172,7 @@
       const el = panels.get(i);
       el.dataset.slot = n;
       el.href = item.url;
+      el.dataset.art = item.id;
       el.setAttribute('aria-label', (n < 0 ? t('prev') + ' · ' : n > 0 ? t('next') + ' · ' : '') + item.names[lang]);
       el.setAttribute('aria-hidden',String(Math.abs(n) > 1));
       el.tabIndex = n === 0 ? 0 : -1;
@@ -152,10 +180,11 @@
       else el.removeAttribute('target');
     });
     const caption = $('#caption'), item = featured[current];
+    const access = item.group === 'music' ? accessNote(item) : '';
     caption.href = item.url;
     caption.target = '_blank';
     caption.rel = 'noopener';
-    caption.innerHTML = '<small>' + format(current+1) + ' / ' + format(featured.length) + '</small><strong>' + item.names[lang] + '</strong>' + icon('arrow','out');
+    caption.innerHTML = '<small>' + format(current+1) + ' / ' + format(featured.length) + '</small><strong>' + item.names[lang] + '</strong>' + access + icon('arrow','out');
     paint(offset);
   }
   function move(delta) {
@@ -230,7 +259,15 @@
     }
   });
 
-  const groups = ['all','play','teach','tools','photography','saved'];
+  $('#nav a[href="#work"]').addEventListener('click',() => {
+    if (filter !== 'all') {
+      filter = 'all';
+      const url = new URL(location.href);
+      url.searchParams.delete('category');
+      history.replaceState(null,'',url);
+      renderGrid();
+    }
+  });
   const selection = group => items.filter(item => group === 'all' || item.group === group || (group === 'saved' && saved.has(item.id)));
   const chips = $('#filters'), grid = $('#grid');
   for (const group of groups) {
@@ -256,6 +293,11 @@
     button.setAttribute('aria-label',button.title + ' · ' + item.names[lang]);
   }
   const cards = new Map();
+  function accessNote(item) {
+    if (item.group === 'music') return '<span class="access">' + icon('lock') + t('locked') + '</span>';
+    if (item.url.startsWith(github)) return '<span class="access">GitHub ↗</span>';
+    return '';
+  }
   function sparkle(button) {
     for (let i = 0; i < 8; i++) {
       const spark = document.createElement('i');
@@ -275,10 +317,9 @@
     const card = document.createElement('article');
     card.className = 'project';
     card.dataset.id = item.id;
-    const isNew = ['hat','fan','film','campus'].includes(item.id) && Date.now() < Date.UTC(2027,0,16);
     card.innerHTML = '<a href="' + item.url + '"' + external + '><div class="art">' + art(item,true) +
-      (isNew ? '<span class="sticker" lang="en">NEW</span>' : '') + '<span class="open">' + icon('arrow','out') + '</span></div>' +
-      '<div class="meta">' + t(item.group) + '<i></i>2026</div><h3>' + item.names[lang] + '</h3><p>' + item.descriptions[lang] + '</p></a>' +
+      '<span class="open">' + icon('arrow','out') + '</span></div>' +
+      '<div class="meta">' + t(item.group) + '<i></i>2026</div><h3>' + item.names[lang] + '</h3><p>' + item.descriptions[lang] + '</p>' + accessNote(item) + '</a>' +
       '<button class="icon-button bookmark">' + icon('star') + '</button>';
     const button = card.querySelector('button');
     updateStar(button,item);
@@ -304,8 +345,16 @@
   }
   function renderGrid(animate = false) {
     updateCounts();
+    if (animate) {
+      const currentURL = new URL(location.href);
+      if (filter === 'all' || filter === 'saved') currentURL.searchParams.delete('category');
+      else currentURL.searchParams.set('category',filter);
+      currentURL.hash = 'work';
+      history.replaceState(null,'',currentURL);
+    }
     const before = new Map([...grid.children].map(el => [el,el.getBoundingClientRect()]));
     const visible = selection(filter).map(cardFor);
+    grid.classList.toggle('all-work',filter === 'all');
     grid.replaceChildren(...visible);
     if (!visible.length) {
       grid.innerHTML = '<div class="empty">' + icon('star') + '<p>' + t('empty') + '</p><button class="more">' + t('show') + icon('arrow') + '</button></div>';
@@ -326,6 +375,11 @@
   };
   const dialog = $('#finder'), input = $('#query');
   const keywords = {
+    shanban:'高二善班 S5D 善班向前 班歌 音樂 音乐 歌詞 歌词 搖滾 摇滚 播放器 rock lyrics player',
+    guangban:'高二光班 S5F 這一班的名字 这一班的名字 音樂 音乐 歌詞 歌词 播放器 流行歌 班歌 c-pop lyrics player',
+    tongchuang:'同窗一程 櫻花 樱花 同學 同学 音樂 音乐 播放器 班歌 歌詞 歌词 cherry blossom lyrics player',
+    buffett:'沃倫 巴菲特 沃伦 巴菲特 纪念 紀念 年表 人物 剪報 剪报 Warren Buffett memorial',
+    beat:'卡點 卡点 影片 视频 音樂 音乐 節拍 节拍 照片 色彩 彩色 Python GitHub color beat film',
     campus:'澳門培正中學 澳门培正中学 地圖 地图 school macau campus',
     stitch:'刺繡 刺绣 手工 繡花 绣花 embroidery sewing craft',
     winter:'聖誕節 圣诞节 聖誕樹 圣诞树 粒子 3d christmas',
@@ -342,11 +396,11 @@
   function search() {
     const terms = input.value.toLowerCase().trim().split(/\s+/);
     const result = items.filter(item => {
-      const text = [...item.names,...item.descriptions,...copy[item.group],item.id,keywords[item.id]].join(' ').toLowerCase();
+      const text = [...item.names,...item.descriptions,...copy[item.group],item.id,keywords[item.id],item.url.split('/').filter(Boolean).pop()].join(' ').toLowerCase();
       return terms.every(term => text.includes(term));
     });
     $('#matches').innerHTML = result.map(item =>
-      '<a href="' + item.url + '"' + external + '>' + art(item) + '<strong>' + item.names[lang] + '</strong>' + icon('arrow','out') + '</a>'
+      '<a href="' + item.url + '"' + external + '>' + art(item) + '<strong>' + item.names[lang] + '</strong>' + (item.group === 'music' ? accessNote(item) : '') + icon('arrow','out') + '</a>'
     ).join('') || '<p>' + t('none') + '</p>';
     $('#matches').scrollTop = 0;
   }
@@ -378,6 +432,39 @@
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
   });
+
+  // A brief opening mark on the first direct visit only. The site is ready underneath.
+  function welcome() {
+    if (location.hash || motion.matches || window.scrollY > 0) return;
+    try {
+      if (sessionStorage.getItem('tangent.welcomed')) return;
+      sessionStorage.setItem('tangent.welcomed','1');
+    } catch { return; }
+    const cover = $('#welcome');
+    const shapes = [
+      '<circle cx="20" cy="20" r="13"/>',
+      '<rect x="7" y="7" width="26" height="26" rx="4"/>',
+      '<path d="M18 7q2-3 4 0l13 23q1 3-3 3H8q-4 0-3-3Z"/>',
+      '<rect x="3" y="15" width="34" height="10" rx="5"/>',
+      '<path d="M3 23Q11 12 20 21T37 17" fill="none" stroke="currentColor" stroke-width="6"/>',
+      '<path d="M6 28Q9 9 32 9" fill="none" stroke="currentColor" stroke-width="6"/>'
+    ];
+    const colors = ['#ffc638','#48a7e4','#131313','#27a94c','#f26948','#fff'];
+    const confetti = [[9,11,0,3],[24,4,3,0],[36,16,5,4],[49,8,2,1],[63,16,4,2],[77,4,0,0],[92,14,1,1],
+      [3,30,4,2],[17,28,5,0],[29,36,1,1],[73,27,3,3],[86,36,2,5],[97,29,5,1],
+      [10,47,3,1],[24,57,4,2],[76,52,5,0],[91,53,0,4],[4,72,2,0],[18,82,1,5],[33,76,3,4],
+      [66,77,0,1],[80,74,4,3],[97,81,1,3],[7,96,5,4],[28,94,0,2],[44,88,4,1],[56,96,2,3],[71,91,3,2],[86,98,2,0]];
+    $('.confetti').innerHTML = confetti.map(([x,y,type,c],i) =>
+      '<svg viewBox="0 0 40 40" style="left:' + x + '%;top:' + y + '%;color:' + colors[c] +
+      ';--r:' + ((i*47)%110-50) + 'deg;--delay:-' + (i*37%700) + 'ms">' + shapes[type] + '</svg>').join('');
+    cover.hidden = false;
+    const stop = () => {
+      cover.hidden = true;
+      for (const type of ['pointerdown','keydown','wheel','scroll']) window.removeEventListener(type,stop);
+    };
+    for (const type of ['pointerdown','keydown','wheel','scroll']) window.addEventListener(type,stop,{passive:true});
+    setTimeout(stop,1450);
+  }
   function renderLanguage() {
     document.documentElement.lang = languages[lang];
     document.title = t('title');
@@ -418,6 +505,7 @@
     }
   });
   renderLanguage();
+  welcome();
   if (!motion.matches && 'IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
       let i = 0;

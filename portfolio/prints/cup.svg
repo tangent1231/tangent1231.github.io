@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="white"/>
+<defs></defs>
+<g fill="white" stroke="#282422" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+<!-- A burst of celebratory ribbon -->
+<g fill="none">
+<path d="M92 179q15-9 24-1c15 16-23 23-22 5s9-31 31-37" stroke="#388CC5" stroke-width="6"/>
+<path d="M502 281q-24 0-23-17c4-17 26-9 15 3s-36 6-37-15" stroke="#62AA77" stroke-width="6"/>
+<path d="m207 128-17-20m36 10-7-26m-26 57-23-10m239-7 11-27m10 41 28-17" stroke-width="4.3"/>
+</g>
+<path d="m137 83 11 19 13-6-10-19Z" fill="#EF695E"/>
+<path d="m320 81 13 3-4 18-14-3Z" fill="#62AA77"/>
+<path d="m485 161 17 12-10 15-17-12Z" fill="#FFCF42"/>
+<path d="M80 262h13v23H80z" fill="#FFCF42" transform="rotate(-22 86 274)"/>
+<circle cx="252" cy="130" r="6" fill="#F87541"/><circle cx="386" cy="88" r="6" fill="#388CC5"/>
+<!-- The open computer -->
+<g transform="translate(103 230) rotate(-6)">
+<path d="M14 0h248q15 0 16 15l4 164H8L0 15Q-1 0 14 0Z" fill="#47718A"/>
+<path d="M19 11h238q9 0 9 10l5 146H20L12 21q0-10 7-10Z" fill="#FFF8E9"/>
+<circle cx="144" cy="5.6" r="2" fill="#FFCF42" stroke="none"/>
+<g transform="skewX(3)">
+<rect x="22" y="24" width="214" height="132" rx="4" fill="#DFEFF1" stroke-width="3"/>
+<path d="M22 44h214M38 34h1m11 0h1m11 0h1" fill="none" stroke-width="3"/>
+<path d="M40 56v87" fill="none" stroke-width="2.5"/>
+<g fill="none" stroke-width="4.6">
+<path d="M56 59h18m12 0h37M67 71h20m10 0h40M67 83h15m32 0h28m-51 12h24M67 106h11m30 0h39M67 117h35m-47 13h18m12 0h10m-40 12h14"/>
+<path d="M89 83h16m-50 12h26m6 11h12m14 11h24" stroke="#F87541"/>
+</g>
+</g>
+<path d="M8 178h274l86 58v10q0 11-11 11H86q-9 0-20-10L8 189Z" fill="#8DB0BE"/>
+<path d="M8 178h274l86 58q-2 9-13 9H85q-8 0-14-6Z" fill="#D9E7E8"/>
+<g transform="matrix(1 0 1.05 .82 48 186)" stroke-width="2.3"><rect x="0" y="0" width="12.8" height="10" rx="1.5"/><rect x="16.8" y="0" width="12.8" height="10" rx="1.5"/><rect x="33.6" y="0" width="12.8" height="10" rx="1.5"/><rect x="50.400000000000006" y="0" width="12.8" height="10" rx="1.5"/><rect x="67.2" y="0" width="12.8" height="10" rx="1.5"/><rect x="84" y="0" width="12.8" height="10" rx="1.5"/><rect x="100.80000000000001" y="0" width="12.8" height="10" rx="1.5"/><rect x="117.60000000000001" y="0" width="12.8" height="10" rx="1.5"/><rect x="134.4" y="0" width="12.8" height="10" rx="1.5"/><rect x="151.20000000000002" y="0" width="12.8" height="10" rx="1.5"/><rect x="168" y="0" width="12.8" height="10" rx="1.5"/>
+<rect x="4" y="13.8" width="12.8" height="10" rx="1.5"/><rect x="20.8" y="13.8" width="12.8" height="10" rx="1.5"/><rect x="37.6" y="13.8" width="12.8" height="10" rx="1.5"/><rect x="54.400000000000006" y="13.8" width="12.8" height="10" rx="1.5"/><rect x="71.2" y="13.8" width="12.8" height="10" rx="1.5"/><rect x="88" y="13.8" width="12.8" height="10" rx="1.5"/><rect x="104.80000000000001" y="13.8" width="12.8" height="10" rx="1.5"/><rect x="121.60000000000001" y="13.8" width="12.8" height="10" rx="1.5"/><rect x="138.4" y="13.8" width="12.8" height="10" rx="1.5"/><rect x="155.20000000000002" y="13.8" width="12.8" height="10" rx="1.5"/><rect x="172" y="13.8" width="12.8" height="10" rx="1.5"/>
+<rect x="8" y="27.6" width="12.8" height="10" rx="1.5"/><rect x="24.8" y="27.6" width="12.8" height="10" rx="1.5"/><rect x="41.6" y="27.6" width="12.8" height="10" rx="1.5"/><rect x="58.400000000000006" y="27.6" width="12.8" height="10" rx="1.5"/><rect x="75.2" y="27.6" width="12.8" height="10" rx="1.5"/><rect x="92" y="27.6" width="12.8" height="10" rx="1.5"/><rect x="108.80000000000001" y="27.6" width="12.8" height="10" rx="1.5"/><rect x="125.60000000000001" y="27.6" width="12.8" height="10" rx="1.5"/><rect x="142.4" y="27.6" width="12.8" height="10" rx="1.5"/><rect x="159.20000000000002" y="27.6" width="12.8" height="10" rx="1.5"/><rect x="176" y="27.6" width="12.8" height="10" rx="1.5"/></g>
+<path d="M143 223h73l17 15h-73Z" fill="#fff" stroke-width="2.4"/>
+</g>
+<!-- Trophy and twin handles -->
+<g transform="translate(331 147)">
+<g fill="#FFCF42">
+<path fill-rule="evenodd" d="M-70 31h-60q-12 0-11 13c2 48 38 86 104 89l-8-19c-46-1-73-28-76-63h55ZM70 31h60q12 0 11 13c-2 48-38 86-104 89l8-19c46-1 73-28 76-63H66Z"/>
+<path d="M-22 139v24q0 29-34 34l-8 12H64l-8-12q-34-5-34-34v-24Z" fill="#F6AC35"/>
+<path d="M-82 10q5 110 43 135 38 25 78 0Q77 120 82 10Z"/>
+<path d="M-84 0H84c14 0 14 17 0 17H-84c-14 0-14-17 0-17Z"/>
+<rect x="-27" y="154" width="54" height="12" rx="5"/>
+<rect x="-63" y="195" width="126" height="15" rx="5"/>
+</g>
+<path d="M-60 33q1 23 7 39m3 13 4 9" stroke="#fff" stroke-width="7" fill="none"/>
+<path d="m0 43 11 22 27 3-20 18 5 26-23-13-24 13 5-26-19-18 26-3Z" fill="#FFF7D6"/>
+<path d="M-67 210H67l10 46H-77Z" fill="#388CC5"/>
+<rect x="-82" y="251" width="164" height="14" rx="4" fill="#243E56"/>
+<rect x="-40" y="218" width="80" height="25" rx="3" fill="#FFF2CD" stroke-width="2.9"/>
+<path d="m-11 225-8 6 8 5m22-11 8 6-8 5m-9-11-5 12" fill="none" stroke-width="2.9"/>
+</g>
+<!-- A winner's medal -->
+<g transform="translate(430 457) rotate(23)">
+<path d="m-15-9 28-104 24 11L4-6Z" fill="#EF695E"/>
+<path d="m0-14 27-93" fill="none" stroke="#fff" stroke-width="4.2"/>
+<path d="m4-16-8-91-24 14L-15-5Z" fill="#388CC5"/>
+<path d="M-6-14-16-99" fill="none" stroke="#fff" stroke-width="4.2"/>
+<rect x="-19" y="-25" width="26" height="14" rx="3" fill="#FFCF42"/>
+<circle cx="-6" cy="15" r="34" fill="#FFCF42"/><circle cx="-6" cy="15" r="25" fill="#FFE477" stroke-width="2.5"/>
+<path d="m-6 0 5 10 11 2-8 8 1 11-9-6-10 6 2-11-8-8 11-2Z" fill="#fff" stroke-width="2.5"/>
+</g>
+<path d="m110 458 19 4-4 15-19-5Z" fill="#62AA77"/>
+<path d="m505 341 10-13 11 8-9 13Z" fill="#F87541"/>
+<path d="M265 497c-11 21-33 10-22-3 7-7 12 4 7 11q-5 9-26 8" stroke="#F87541" stroke-width="5.5" fill="none"/>
+</g>
+</svg>

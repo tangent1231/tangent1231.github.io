@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1800" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="white"/>
+<g fill="white" stroke="#282422" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round">
+<!-- Drum kit -->
+<g fill="none">
+<path d="M153 190v208m-39 6 39-48 38 46m-38-46 6 61M121 282h32m46-35h47v64"/>
+<path d="M147 245h13m-13 6h13m77 21h17m-15 13h11"/>
+</g>
+<g transform="rotate(-11 148 190)">
+<rect x="142" y="160" width="10" height="21" rx="3"/>
+<path fill="#FFCF42" d="M77 190q5-6 55-11 13-16 29-1 48 4 58 13-72 19-142-1Z"/>
+<path fill="none" stroke-width="2.4" d="M119 189q24-5 53-2m10 1h7"/>
+</g>
+<g transform="rotate(10 247 249)">
+<path fill="#388CC5" d="M204 224h93v54c0 12-93 12-93-1Z"/>
+<path d="M204 270c0 12 93 13 93 0v9c-1 13-93 12-93 0Z"/>
+<ellipse cx="250.5" cy="224" rx="46.5" ry="11"/>
+<path fill="none" d="M205 233q42 20 91-1m-74 7v36m54-34v34"/>
+<path stroke-width="5" d="M222 250v13m54-13v13"/>
+</g>
+<g transform="rotate(-8 139 310)">
+<path fill="#62AA77" d="M90 291h100v39q-46 17-100 0Z"/>
+<ellipse cx="140" cy="291" rx="50" ry="12"/>
+<path d="M90 323q46 16 100-1v9q-49 17-100 0Z"/>
+<path fill="none" d="M90 299q42 17 100 0m-85 5v22m29-17v21m30-21v19"/>
+</g>
+<path d="M197 332l-40 99m155-42 14 49" fill="none"/>
+<path fill="#ffcf42" d="M250 290h-32a67 73 0 0 0 0 146h34Z"/>
+<path d="M179 305h36m-60 39h48m-50 42h40m-17 35h43" fill="none"/>
+<ellipse cx="252" cy="363" rx="69" ry="74" fill="#ffcf42"/>
+<ellipse cx="252" cy="363" rx="60" ry="64"/>
+<g fill="#282422"><circle cx="224" cy="395" r="8"/><path d="M225 348q12-8 26-8l-11 11 19 1-28 16 7-11-17 1Z" stroke-width="2"/></g>
+<path d="M108 278l88-37q4-1 2 4l-89 38Zm-9 13 96-14q5 1 1 5l-94 15Z" fill="#ffe0a2" stroke-width="2.8"/>
+<!-- Guitar lead and amp -->
+<path fill="none" d="M474 357C553 344 553 451 484 464s-133 4-135 30c-2 23 90 10 69-5-17-12-71 33-140 20-40-7-55-39-29-60"/>
+<g transform="translate(345 328) rotate(-5 80 64)">
+<path d="M36 5V-8q0-12 11-12h63q11 0 11 12V6h-10v-14H46V6Z"/>
+<path fill="#245583" d="M130 5h32q9 0 9 10v104q0 11-8 11h-31Z"/>
+<rect y="5" width="150" height="125" rx="11" fill="#388CC5"/>
+<rect x="10" y="17" width="130" height="25" rx="4" fill="#ffcf42"/>
+<g fill="#282422"><circle cx="24" cy="29" r="4"/><circle cx="42" cy="29" r="4"/><circle cx="60" cy="29" r="4"/><circle cx="78" cy="29" r="4"/></g>
+<path d="M107 27v6m14-4h5"/>
+<rect x="11" y="51" width="128" height="69" rx="5" fill="#e1f3fd"/>
+<path d="M18 61h114M18 70h114M18 79h114M18 88h114M18 97h114M18 106h114M18 114h114" stroke="#3286b8" stroke-width="2.2"/>
+<path d="M58 90 70 76l9 9 9-7 6 6-14 13-9-10-7 9Z" fill="#ffcf42" stroke-width="2.8"/>
+<path d="M11 132v5h17v-5m89 0v5h17v-5" fill="#282422"/>
+</g>
+<!-- Offset electric guitar -->
+<g transform="translate(318 379) rotate(24)">
+<path d="M-50 98l-10 34m82-30 20 27" transform="rotate(-22)" fill="none"/>
+<path fill="#F87541" d="M-13-41C-33-36-44-66-43-88c-1-12-20-4-25 16-9 36 30 55 6 87-20 27-32 73 5 88 27 11 94 13 116-8 25-24 13-58-4-76-10-11-13-29-3-45 12-17 6-35-5-33-6 1-6 18-21 24-19 7-25-3-39-6Z"/>
+<path fill="#fffdf3" d="M-32-37q12 19 42 17 17 0 27-9c-11 36-10 49 15 74 28 27-6 54-22 33C18 62 8 55-3 55l-25-4c-9-1-7-16-5-33 3-32-14-53-4-58Z"/>
+<path fill="#ffcf42" d="M-11-248c-6-5-8-16-2-26 5-10-7-15-6-30 0-5 13-6 18-1l16 40-3 25Z"/>
+<path fill="#f2bc77" d="M-11-248h22l4 242h-30Z"/>
+<path d="M-10-295h-13m18 13h-14m17 13h-15m25 11h-20" stroke-width="4.3"/>
+<path d="M-11 -235h22M-11.2 -214h22.4M-11.4 -195h22.8M-11.6 -176h23.2M-11.8 -157h23.6M-12 -140h24M-12.2 -123h24.4M-12.4 -107h24.8M-12.6 -92h25.2M-12.8 -78h25.6M-13 -64h26M-13.2 -51h26.4M-13.4 -39h26.8M-13.6 -28h27.2M-13.8 -17h27.6" stroke-width="2.1"/>
+<path d="M-5-245V42M0-245V42M5-245V42" stroke-width="1.25" fill="none"/>
+<rect x="-18" y="-6" width="36" height="9" rx="3" fill="#282422"/>
+<rect x="-19" y="15" width="38" height="10" rx="3" fill="#282422"/>
+<rect x="-18" y="39" width="36" height="11" rx="2" fill="#82c7df"/>
+<path d="M9 49l25 16" stroke-width="3"/>
+<circle cx="35" cy="36" r="5" fill="#FFCF42"/><circle cx="46" cy="51" r="5" fill="#FFCF42"/>
+<path d="M-62 52q-10 27 10 39m10 3 6 1" stroke="white" fill="none"/>
+</g>
+<!-- Air -->
+<g fill="#388CC5" transform="translate(245 127) rotate(12)"><path d="M0 0v-39l50-15v41H45v-30L5-31V0Z"/><ellipse cx="-6" cy="1" rx="11" ry="8"/><ellipse cx="39" cy="-12" rx="11" ry="8"/></g>
+<g fill="#F87541" transform="translate(479 248) rotate(9)"><path d="M0 0v-39q24 5 18 18L6-26V0Z"/><ellipse cx="-4" cy="1" rx="11" ry="8"/></g>
+<path d="M95 143l-16-11m30 0-7-21m204 60 14-17m-36 11 4-17m172 127 14 8m-8 10 7 11" fill="none"/>
+</g></svg>

@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://tangent1231.github.io/">
   <meta property="og:title" content="Tangent — AI Builder &amp; Photographer">
   <meta property="og:description" content="互動作品、AI 工具、攝影與課堂實驗。">
-  <meta property="og:image" content="https://tangent1231.github.io/portfolio/art/tennis.webp">
+  <meta property="og:image" content="https://tangent1231.github.io/portfolio/prints/tennis.webp">
   <meta property="og:url" content="https://tangent1231.github.io/">
   <meta property="og:type" content="website">
   <link rel="alternate" hreflang="zh-Hant" href="https://tangent1231.github.io/?lang=zh-Hant">
@@ -17,9 +17,10 @@
   <link rel="alternate" hreflang="en" href="https://tangent1231.github.io/?lang=en">
   <link rel="alternate" type="application/atom+xml" href="./atom.xml" title="Tangent">
   <link rel="icon" href="./portfolio/icon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="./portfolio/art/tennis.webp">
-  <link rel="stylesheet" href="./portfolio/site.css?v=2">
-  <script defer src="./portfolio/site.js"></script>
+  <link rel="preload" as="image" href="./portfolio/prints/tennis.webp">
+  <link rel="preload" as="image" href="./portfolio/prints/avatar.webp">
+  <link rel="stylesheet" href="./portfolio/site.css?v=3">
+  <script defer src="./portfolio/site.js?v=3"></script>
 </head>
 <body id="top">
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,8 +30,18 @@
     <symbol id="star" viewBox="0 0 24 24"><path d="M10.9 3.1a1.25 1.25 0 0 1 2.2 0L16 8.5l5.6.9a1.2 1.2 0 0 1 .6 2.1l-4.1 4 .9 5.7a1.2 1.2 0 0 1-1.8 1.2L12 19.6l-5.2 2.8A1.2 1.2 0 0 1 5 21.2l.9-5.7-4.1-4a1.2 1.2 0 0 1 .6-2.1l5.6-.9Z"/></symbol>
     <symbol id="arrow" viewBox="0 0 26 24"><path d="M2 12H24M15 3L24 12L15 21"/></symbol>
     <symbol id="find" viewBox="0 0 26 26"><circle cx="15.4" cy="10.6" r="7.8"/><path d="m9.7 16.3-6.5 6.5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4L20 20M20 4L4 20"/></symbol>
   </svg>
+  <div id="welcome" aria-hidden="true" hidden>
+    <div class="confetti"></div>
+    <div class="welcome-center">
+      <div class="brand"><span>AI Builder <b>×</b> Photography</span>
+        <svg viewBox="0 0 326 46"><use href="#wordmark"/></svg>
+      </div>
+      <img src="./portfolio/prints/avatar.webp" width="1254" height="1254" alt="">
+    </div>
+  </div>
   <a class="skip" href="#work" data-text="skip">跳到作品</a>
   <header class="site-header">
     <div class="header-inner wrap">
@@ -59,7 +70,7 @@
   <main>
     <section class="hero" data-label="featured" tabindex="0">
       <div id="track">
-        <a class="slide" data-slot="0" href="https://tangent1231.github.io/tennis-days/"><img alt="好球時光" src="./portfolio/art/tennis.webp" fetchpriority="high" draggable="false"></a>
+        <a class="slide" data-slot="0" href="https://tangent1231.github.io/tennis-days/"><img alt="好球時光" src="./portfolio/prints/tennis.webp" fetchpriority="high" draggable="false"></a>
       </div>
       <div class="controls wrap">
         <button id="prev" class="go" data-label="prev"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span data-text="prev">上一個</span></button>
@@ -77,7 +88,7 @@
     </section>
     <section id="profile" class="section">
       <div class="card">
-        <div class="portrait"><img src="./portfolio/art/photo.webp" loading="lazy" alt="" width="621" height="621"></div>
+        <div class="portrait"><img src="./portfolio/prints/avatar.webp" loading="lazy" alt="" width="1254" height="1254"></div>
         <div class="bio">
           <div class="heading"><h2 lang="en">PROFILE</h2><span data-text="profile">關於我</span></div>
           <h3 data-text="hi">你好，我是 Tangent。</h3>

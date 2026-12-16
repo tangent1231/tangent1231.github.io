@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="white"/>
+<defs>
+<path id="star" d="M0-29 9-10 30-7 14 8 18 29 0 18-19 28-15 7-30-8-9-10Z" fill="#FFCF42"/>
+<g id="snow" stroke="#388CC5" stroke-width="3.3"><path d="M0-17v34m-15-26 30 18m0-18-30 18m10-21 5 5 5-5m0 24-5-5-5 5m-8-16 7 1-3-7m0 20 3-7-7 1m26 0-7-1 3 7m0-20-3 7 7-1"/></g>
+<g id="light"><circle r="10" fill="#F76B54"/><path d="M-5-2l3-3" stroke="#fff" stroke-width="2.7"/></g>
+<g id="biscuit">
+<path fill="#FAAB61" d="M-6-29q7-11 13 0l6 12 16 1q14 1 5 13L22 7l4 15q2 15-12 10L0 23l-14 8q-13 6-12-9l4-15-12-11q-9-10 5-12l16-1z"/>
+<path stroke="white" stroke-width="4" d="M0-20l8 13 16 1-12 11 3 15-15-8-15 8 3-15-12-11 16-1z"/>
+</g></defs>
+<g stroke="#282422" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<!-- Falling snow -->
+<use href="#snow" x="125" y="142"/><use href="#snow" x="219" y="119"/><use href="#snow" x="490" y="132"/><use href="#snow" x="385" y="81"/><use href="#snow" x="513" y="277"/><use href="#snow" x="83" y="238"/>
+<g fill="#A2D8F4" stroke="none"><circle r="6" cx="92" cy="197"/><circle r="5" cx="177" cy="107"/><circle r="6" cx="249" cy="166"/><circle r="5" cx="160" cy="148"/><circle r="6" cx="391" cy="171"/><circle r="6" cx="430" cy="122"/><circle r="6" cx="502" cy="202"/><circle r="5" cx="361" cy="134"/><circle r="6" cx="203" cy="201"/></g>
+<path stroke="#388CC5" d="M73 392q67-30 127 0 111-65 239-7 35-20 87-9m-396 25q90-14 145 22 65-48 162-29"/>
+<!-- White pine -->
+<path fill="#FEB878" d="M143 354h21v82h-21z"/>
+<path fill="#62AA77" d="M151 191q-8 39-50 73l20 5-31 45 21 4-38 62q35 13 85 12 41 2 76-13l-37-64 19-4-36-45 21-5q-32-37-50-70z"/>
+<path fill="white" d="M150 189q-28 47-56 68c-14 13 5 24 20 18 11-2 17 20 34 8 15-12 21 4 38-1 27-9 24-19 12-29-24-21-37-49-48-64zm-51 108q19 10 34 4c18-7 31 16 61-3l11-6 15 18c7 12-4 23-22 21-10 0-11 12-23 11-19-2-26-17-44-8-21 12-23-8-39-5-10 1-16-9-10-17z"/>
+<path d="M88 368q35 11 62-2 17-11 51 3" stroke="#FFCF42" stroke-width="6"/>
+<use href="#star" transform="translate(149 191) scale(.74)"/>
+<use href="#light" x="118" y="287"/><use href="#light" x="173" y="355"/><circle cx="158" cy="243" r="8" fill="#388CC5"/>
+<!-- Gingerbread tree -->
+<path fill="#EB9260" d="M418 372h22v64h-22z"/>
+<use href="#biscuit" x="386" y="370"/><use href="#biscuit" x="432" y="370"/><use href="#biscuit" x="476" y="376"/>
+<use href="#biscuit" x="410" y="323"/><use href="#biscuit" x="457" y="325"/>
+<use href="#biscuit" x="410" y="283"/><use href="#biscuit" x="450" y="283"/>
+<use href="#biscuit" x="430" y="235"/><use href="#star" transform="translate(430 185) scale(.8)"/>
+<!-- The tall spiral fir -->
+<path fill="#F4A066" d="M274 364h27v90h-27z"/>
+<path fill="#62AA77" d="M293 110c-27 70-67 102-70 118-2 14 14 13 29 12-26 23-42 45-52 57-11 14 3 21 27 21l-38 53q-21 23 0 37c37 28 174 19 200-4 22-18-24-59-38-85 29 3 33-10 19-28l-37-50q32 2 24-14c-19-35-43-61-64-117z"/>
+<path fill="#FFF6CF" d="M223 223q45 12 109-36l8 13q-43 43-107 41-15-3-10-18zm-22 71q80 5 142-44l13 17q-44 47-146 51-20-3-9-24zm-19 87q100-3 171-59l13 19q-76 65-181 61-11-3-3-21z"/>
+<use href="#star" transform="translate(294 105) scale(1.13)"/>
+<use href="#light" x="287" y="176"/><use href="#light" x="309" y="247"/><use href="#light" x="251" y="275"/><use href="#light" x="259" y="346"/><use href="#light" x="339" y="398"/>
+<g fill="#FFCF42"><circle cx="226" cy="366" r="9"/><circle cx="314" cy="311" r="9"/><circle cx="344" cy="294" r="7"/><circle cx="267" cy="410" r="7"/></g>
+<path stroke="#fff" stroke-width="4" d="M259 196h13m-7-7v14m14 68h14m-7-7v14m-10 51h14m-7-7v14m63 34h14m-7-7v14"/>
+<!-- Snowdrifts, parcels, and a tiny snowman -->
+<path fill="#fff" d="M68 439q40-20 88-5 29-19 71-1 60-8 76 12 53-32 89-11 59-37 137-4v73H68" stroke="none"/>
+<path d="M68 439q40-20 88-5 29-19 71-1 60-8 76 12m34-15q34-9 55 4 59-37 137-4"/>
+<path d="M112 492q26-7 64-4m9-14 60 2m64 13 46-5m-67 26q54-6 106-2m61-31 51-3m-319 35h29" stroke="#388CC5" stroke-width="3"/>
+<g transform="translate(230 442) rotate(-6)">
+<path d="M0 0v42h64V0z" fill="#F87541"/><path d="M-4-9h72V4H-4z" fill="#F87541"/><path fill="#FFCF42" d="M26-9v51h13V-9zm4-1q-36-5-21-17 8-7 21 17zm5 0q11-24 23-16 13 13-23 16z"/></g>
+<g transform="translate(166 446) rotate(5)"><path d="M0 0h46v33H0z" fill="#388CC5"/><path fill="#FFCF42" d="M18 0h9v33h-9zM0 12h46v9H0z"/></g>
+<path d="M392 434l-33-19m14 8-6-17m74 29 29-22m-13 10 18-1"/>
+<ellipse cx="415" cy="453" rx="39" ry="33" fill="white"/>
+<circle cx="416" cy="405" r="27" fill="white"/>
+<path fill="#F87541" d="M392 418q19 11 47 1l4 11q-9 6-13 6l12 20-12 4-14-23q-22 0-29-10zM391 397q-6-22 0-36 24 4 44 22Z"/>
+<path fill="#FFCF42" d="M387 392l48-13 4 10-49 14zM401 407l-28 11 30-2z"/>
+<g fill="#282422" stroke="none"><circle cx="398" cy="406" r="3"/><circle cx="413" cy="403" r="3"/><circle cx="407" cy="450" r="3.4"/><circle cx="407" cy="465" r="3.4"/></g>
+<circle cx="391" cy="361" r="8" fill="white"/>
+</g></svg>

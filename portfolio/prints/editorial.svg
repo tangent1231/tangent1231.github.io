@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="white"/>
+<defs></defs>
+<g fill="white" stroke="#282422" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+<!-- A small desk seen from above -->
+<g transform="translate(104 116) rotate(-17)">
+<rect width="126" height="101" fill="#FFCF42"/><path d="M11 19h76m-76 9h43M11 80h77m-77 9h27" fill="none" stroke-width="2.8"/>
+<path d="M101 68c-7 0-22-20-4-25 16-5 5-23-8-17" fill="none"/>
+</g>
+<g transform="translate(429 109) rotate(25)">
+<rect x="28" y="-1" width="32" height="19" rx="8" fill="#388CC5"/>
+<circle r="41" fill="#388CC5"/><circle r="32" fill="#744834"/>
+<path d="M-19-6q4-14 17-15m7-1 2 1" stroke="#fff" fill="none"/>
+</g>
+<path d="m322 105 27-32 31 26-28 33Z" fill="#EF695E"/><path d="m344 80 6-7 31 26-6 7Z" fill="#F6AEA8"/>
+<g transform="translate(177 113) rotate(5)">
+<rect x="7" y="9" width="259" height="347" fill="#ABD5D8"/>
+<rect width="259" height="347" fill="#fff"/>
+<path d="M19 23h104m64 0h50" stroke-width="3.3"/><path d="M18 45h165M18 59h87" stroke-width="7.5"/>
+<g transform="translate(20 78)" stroke-width="2.8">
+<rect width="219" height="127" fill="#A4DBF1"/>
+<path d="M15 38q1-12 15-10 3-16 18-14 11 0 16 13 13-1 14 11Z"/>
+<circle cx="175" cy="30" r="15" fill="#FFCF42"/>
+<path d="m0 104 67-56 49 43 40-28 63 43v21H0Z" fill="#388CC5"/>
+<path d="m45 66 22-18 25 22-17-2-9 5-8-6Z"/>
+<path d="M0 94q39-27 79-2t73 4q32-20 67-13v44H0Z" fill="#62AA77"/>
+<path d="M126 95c-31 6-33 10-13 15 13 3 12 10-6 17H78q31-13 22-14-35-9 26-18Z" fill="#FFF2CD" stroke-width="2"/>
+</g>
+<g stroke-width="2.7">
+<path d="M20 226h99m35 0h80"/><path d="M20 239h92m42 0h72"/><path d="M20 252h98m36 0h81"/><path d="M20 265h68m66 0h76"/><path d="M20 278h99m35 0h80"/><path d="M20 291h31m103 0h48"/>
+<path d="M20 319h218m-119 11h20"/>
+</g>
+<path d="M134-8v39c0 12 15 12 15 0V-5c0-15-23-15-23 0v34" fill="none" stroke-width="3.5"/>
+</g>
+<!-- A small print positioned on the page -->
+<g transform="translate(223 290) rotate(-12)">
+<rect width="154" height="118" fill="#FFFDF8"/>
+<rect x="8" y="8" width="138" height="92" fill="#FFCF42" stroke-width="2.9"/>
+<g transform="translate(75 54)" stroke-width="3.2">
+<path d="M-15 0q-34-1-24 19t33 1c1 24 31 21 24-7 32 11 43-14 11-21 17-31-13-38-25-10-25-36-45-4-19 18Z" fill="#fff"/>
+<circle r="13" fill="#F87541"/><path d="M-51-14l-8-6m110 8 8-7m-92 47-6 6" fill="none"/>
+</g></g>
+<!-- Left thumb and curled fingers -->
+<g fill="#FFCEA1">
+<path d="m109 398 17-36q1-27 13-40l26-27 25-18q11-6 17 2 4 5-2 12l-18 17 26-13c11-6 17 7 11 14l-23 18 21-9q14-4 14 8l-1 5 9-5c12-6 19 8 9 16l-32 24q-16 10-30 14l-26 47Z"/>
+<path d="M161 351q9-22 26-25l21-4q18-3 25 1 11 7 2 16l-22 6-15 17-8 9" />
+<path d="m187 308-11 7m25 12-10 5m38-8q-8 8 3 14" stroke-width="2.5" fill="none"/>
+</g>
+<path d="m74 444 37-62q34 4 69 36l-35 71q-65 4-71-45Z" fill="#388CC5"/>
+<path d="M105 393q34 5 69 36" stroke-width="3" fill="none"/>
+<g transform="translate(415 251) rotate(34)">
+<path d="M0 0h17v133H0Z" fill="#EF695E"/><path d="m0 133 8 22 9-22Z" fill="#FFCEA1"/>
+<path d="M5 147h6l-3 8Z" fill="#282422"/>
+<path d="M0 19h17V3q0-6-5-6H5Q0-3 0 3Z" fill="#FFF2CD"/><path d="M0 26h17M8 32v93" stroke-width="2.4"/>
+</g>
+<!-- Right hand holds a red editing pencil -->
+<g fill="#FFCEA1">
+<path d="m480 397-21-46q-1-33-10-46l-31-36q-9-11-20-9l-37 12q-19 11-9 24 4 4 12 2l26-8 12 10-19 6-19 9-25-1q-12 2-9 12c2 6 19 15 34 15l12 10q8 20 29 28l23 41Z"/>
+<path d="m405 301 8 9m-29 0 24 13m-43 18 14-1 19 7m-44-41-8-1" stroke-width="2.7" fill="none"/>
+<path d="m358 298 4-9 7-1m-28 26q6 4 4 14" stroke-width="2.3" fill="none"/>
+</g>
+<path d="M491 375q-41 4-76 34l26 85q55-2 82-45Z" fill="#62AA77"/>
+<path d="M419 420q42-31 77-33m-39 99 8-54" fill="none"/>
+<path d="M267 477q-3 35 13 35t16-34v-25q0-18-11-17t-10 17v39q0 12 6 11t6-11v-34" transform="rotate(42 280 478)" fill="none" stroke-width="3.2"/>
+<path d="M470 213l38 3m-38 14 22 8" fill="none"/>
+</g>
+</svg>

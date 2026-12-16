@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="white"/>
+<defs>
+<g id="bud"><path fill="#FA8C8A" d="M0-11c-2-26 33-14 16 6C40-14 40 22 17 12c12 25-22 26-17 4-11 20-37-4-13-13-21-9 4-33 13-14Z"/><circle fill="#FFCF42" cx="4" cy="3" r="6"/></g>
+<g id="pole" fill="#ED6554"><path d="M-8 0h16v113h-16Z"/><path fill="#FFCF42" d="M-11 9h22v12h-22zM-11 98h22v10h-22z"/></g>
+</defs>
+<g stroke="#282422" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<!-- A breeze over the roofs -->
+<circle cx="163" cy="167" r="65" fill="#FFCF42" stroke="none"/>
+<path fill="white" d="M75 186h42c-11-16 20-35 33-14q15-9 24 6h21q10 3 0 8h-66m-44 12h72m13 0h51"/>
+<path fill="#BDE3EE" d="M270 114h46c-11-16 17-28 25-10q15-12 26 6h37m-72 4h35m9 10h49"/>
+<path d="M120 275q50-5 75-44 16-26 12-58l133 4q-3 36 18 70 1 15 13 20v132H125z" fill="#FFEACA"/>
+<path d="M198 280h125v98H198z" fill="#FFCF42"/>
+<path d="M205 290h109v88H205z" fill="#E3654B"/>
+<path d="M222 304h71v72h-71z" fill="#93D5E1"/>
+<path d="M227 317h63m-62 17h63m-50-30v49m19-51v49m17-50v51" stroke-width="3"/>
+<use href="#pole" x="146" y="263"/><use href="#pole" x="194" y="263"/><use href="#pole" x="320" y="263"/>
+<path fill="#FFCF42" d="M108 253h320v24H108z"/>
+<path fill="#62AA77" d="M113 257h301v11H113Z"/>
+<path d="M161 247l8 14 10-13m48 0 9 14 11-14m48 0 9 14 11-14"/>
+<path fill="#388CC5" d="M207 177c-23 42-65 76-128 45 12 35 44 37 92 37h171c45 0 87-6 101-39-55 28-110 1-121-43z"/>
+<path d="M94 239c24 17 125 9 163 9s138 8 173-9m-206-60q-12 46-58 69m76-71q-8 45-28 72m48-72v70m22-71q3 58 26 72m-6-71q12 48 59 71" stroke-width="3.1"/>
+<path fill="#FFCF42" d="M191 158q7 12 28 11h91q15 0 23-10-2 22-20 23h-95q-20 0-27-24z"/>
+<path d="M230 167l2-11m27 11v-13m30 13-1-11"/>
+<path fill="white" d="M98 343h266v48H98z"/>
+<path d="M100 357h248m-251 19h259m-232-17v17m37-17v17m37-17v17m37-17v17m37-17v17"/>
+<path fill="#F4E2C2" d="M90 390h293v18H90zM73 411h318v13H73z"/>
+<g fill="#E85D56"><path d="M121 261v18m0 36v18"/><ellipse cx="121" cy="298" rx="21" ry="22"/><path d="M112 299q0-12 9-21m8 22q0 11-8 19"/></g>
+<!-- Swallow -->
+<path fill="#253C54" d="M410 175q13-19 31-15-6-29 12-66c12 33 11 45 7 63 17-6 32-19 44-31l-13 30 29-8q-28 26-55 30c13 11 16 25 15 43q-19-34-49-33-14 1-21-6l-12-2Z"/>
+<path d="M419 178q10 4 35-2-21 17-35 2z" fill="#fff"/><circle cx="427" cy="169" r="2.8" fill="#fff" stroke="none"/>
+<path d="M398 165q-17 5-28 17m37 10-12 9"/>
+<!-- Silk fan, peony and tassel -->
+<g transform="rotate(-27 364 341)">
+<path fill="#F8AF66" d="M353 396h22l-5 125h-12z"/>
+<path fill="#FFCF42" d="M354 458h20v12h-20zm1 56h18v9h-18z"/>
+<path d="M364 523q-4 9-12 8" stroke="#E65B51"/>
+<circle cx="364" cy="333" r="131" fill="#F87541"/>
+<circle cx="364" cy="333" r="121" fill="#FFF6DB"/>
+<path d="M300 427q69-41 64-126m-36 103q48-12 80-74m-79 62-27-45"/>
+<g fill="#62AA77">
+<path d="M363 386q1-45 67-55-41 57-67 55zm-47 15q-35-9-53-48 44 4 53 48zm25-26q-30-10-32-53 34 15 32 53zm-2 39q18-28 79-19-40 28-79 19z"/>
+</g>
+<path d="M343 273c13-41 48-30 47-8 31-21 49 14 29 28 36 5 17 44-6 38 1 32-25 34-41 18-21 21-45 3-39-14-36 1-41-34-14-41-13-25 16-39 24-21z" fill="#ED5C55"/>
+<path d="M347 319c-21-25 2-38 17-31 13-22 38-7 31 11 19 5 6 36-9 31-8 16-36 10-39-11z" fill="#FF9381"/>
+<circle cx="371" cy="310" r="12" fill="#FFCF42"/>
+<path d="M373 263q-1 6 5 11m41 19-9 5m-88 16 8 1m28 39 5-7"/>
+<use href="#bud" transform="translate(280 302) scale(.7)"/><use href="#bud" transform="translate(435 374) scale(.63)"/>
+<path fill="#62AA77" d="M415 260q12-9 32 6-16 8-32-6zm-109 2-20 14q-1-13 20-14z"/>
+</g>
+<path d="M441 504q-1-9 6-10 5 0 6 6 0 5-7 7l-4 13-27 4-6-15 27-9z" fill="#F87541"/>
+<path d="M437 507l-19 4m19 2-17 4"/>
+<path d="M87 498q42-31 101-17l32 11m-85-13-8-35m48 36 33-22"/>
+<path fill="#62AA77" d="M131 466q-24 0-42-17 38-6 42 17zm19 13q-9-16 15-31 0 24-15 31zm13 3q25 12 12 31-17-12-12-31z"/>
+<use href="#bud" transform="translate(123 441) rotate(-17) scale(.78)"/><use href="#bud" transform="translate(216 454) scale(.76)"/>
+<path d="M266 475q23-19 22-2-10 15-22 2zm209-235q25-21 23-4-6 9-23 4z" fill="#FF9381"/>
+</g></svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="white"/>
+<defs></defs>
+<g fill="white" stroke="#282422" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+<!-- Desk and trailing cables -->
+<path fill="none" d="M75 354h449M89 369h35m360 0h19M226 333c-4 39-77 12-84 44s-8 12-18 17m37-41c-23-8-56-8-63 7s7 25 8 38"/>
+<g transform="translate(0 -8)">
+<!-- Pot and rubber plant -->
+<path d="M136 271q-7-51-17-87m16 79q-2-26 31-63m-31 70q-9-24-34-31" fill="none"/>
+<g fill="#62AA77">
+<path d="M122 196c-31-9-31-37-28-56 22 4 41 21 28 56Z"/>
+<path d="M147 227c-9-28 10-53 34-56 1 32-10 48-34 56Z"/>
+<path d="M126 251c-28 4-49-14-50-38 27 2 44 14 50 38Z"/>
+</g>
+<path d="m122 196-12-29m37 60 17-28m-38 52-28-21" fill="none" stroke-width="2.6"/>
+<path d="m98 278 9 59q28 10 54 0l11-59" fill="#F87541"/>
+<path d="M94 266q42 5 80 0l-1 16q-40 7-77 0Z" fill="#ffb38b"/>
+<path d="m116 300 3 19" fill="none" stroke="#fff"/>
+</g>
+<!-- Vintage desktop -->
+<path d="M165 310v37l40 23 193-14v-30Z" fill="#B2C7C4"/>
+<path d="m209 134 184-12-37-28-188 12q-14 1-14 16v182q0 12 8 18l40 24Z" fill="#F2D28C"/>
+<path d="M205 132 385 120q15-1 15 15v183q0 13-13 14l-179 13q-16 1-16-16V149q0-16 13-17Z" fill="#FFF2CD"/>
+<path d="m192 143-34-27m7 39 15 11m-15 0 15 11m-15 0 15 11m-15 0 15 11m-15 0 15 11" fill="none" stroke-width="2.7"/>
+<g transform="matrix(1 -.07 0 1 209 154)">
+<rect width="174" height="136" rx="18" fill="#FFFCF1"/>
+<path d="M20 14q64-6 133 0 9 1 9 12 3 42 0 84-1 11-11 12-66 5-130 0-8-1-9-12-4-42 0-84 0-10 8-12Z" fill="#388CC5"/>
+<rect x="34" y="28" width="106" height="81" rx="5" stroke-width="3.2"/>
+<path d="M35 44h104M44 36h1m7 0h1m7 0h1" fill="none" stroke-width="3"/>
+<path d="m50 65 7 6-7 6m14 1h10" stroke-width="3.4" fill="none"/>
+<g fill="#62AA77" stroke-width="2.7"><rect x="85" y="75" width="10" height="18"/><rect x="101" y="66" width="10" height="27" fill="#FFCF42"/><rect x="117" y="56" width="10" height="37" fill="#F87541"/></g>
+<path d="M19 157h42" stroke-width="5"/><circle cx="158" cy="157" r="6.5" fill="#62AA77"/>
+</g>
+<!-- Timer -->
+<g transform="translate(462 288) rotate(12)">
+<path d="M-7-55v-17H7v17"/><rect x="-15" y="-80" width="30" height="11" rx="4" fill="#FFCF42"/>
+<path d="m29-45 8-13 11 8-9 12Z" fill="#62AA77"/>
+<circle r="55" fill="#EF695E"/><circle r="43" fill="#FFFCF1"/>
+<path d="M0-41v41l32-25q-12-16-32-16Z" stroke="none" fill="#FFCF42"/>
+<path d="M0-36v6m0 60v6m-36-36h6m60 0h6M-26-26l4 4m44 44 4 4m-52 0 4-4M0 0l25-19M0 0l-11 5" fill="none" stroke-width="3.3"/>
+<circle r="4" fill="#282422"/>
+</g>
+<path d="m431 164-4-18m21 20 12-24m6 37 19-9" fill="none"/>
+<!-- Keyboard -->
+<path d="m173 384 195-12-33 74-191 13v-13Z" fill="#9BB2B5"/>
+<path d="m172 374 190-13-26 73-192 12Z" fill="#E5ECE9"/>
+<g transform="matrix(1 -.066 -.36 .98 182 381)" stroke-width="2.3">
+<rect x="0" y="0" width="12.4" height="10" rx="1.8" fill="#F87541"/><rect x="16.5" y="0" width="12.4" height="10" rx="1.8"/><rect x="33" y="0" width="12.4" height="10" rx="1.8"/><rect x="49.5" y="0" width="12.4" height="10" rx="1.8"/><rect x="66" y="0" width="12.4" height="10" rx="1.8"/><rect x="82.5" y="0" width="12.4" height="10" rx="1.8"/><rect x="99" y="0" width="12.4" height="10" rx="1.8"/><rect x="115.5" y="0" width="12.4" height="10" rx="1.8"/><rect x="132" y="0" width="12.4" height="10" rx="1.8"/><rect x="148.5" y="0" width="12.4" height="10" rx="1.8"/>
+<rect x="3" y="14" width="12.4" height="10" rx="1.8"/><rect x="19.5" y="14" width="12.4" height="10" rx="1.8"/><rect x="36" y="14" width="12.4" height="10" rx="1.8"/><rect x="52.5" y="14" width="12.4" height="10" rx="1.8"/><rect x="69" y="14" width="12.4" height="10" rx="1.8"/><rect x="85.5" y="14" width="12.4" height="10" rx="1.8"/><rect x="102" y="14" width="12.4" height="10" rx="1.8"/><rect x="118.5" y="14" width="12.4" height="10" rx="1.8"/><rect x="135" y="14" width="12.4" height="10" rx="1.8"/><rect x="151.5" y="14" width="12.4" height="10" rx="1.8" fill="#FFCF42"/>
+<rect x="6" y="28" width="12.4" height="10" rx="1.8"/><rect x="22.5" y="28" width="12.4" height="10" rx="1.8"/><rect x="39" y="28" width="12.4" height="10" rx="1.8"/><rect x="55.5" y="28" width="12.4" height="10" rx="1.8"/><rect x="72" y="28" width="12.4" height="10" rx="1.8"/><rect x="88.5" y="28" width="12.4" height="10" rx="1.8"/><rect x="105" y="28" width="12.4" height="10" rx="1.8"/><rect x="121.5" y="28" width="12.4" height="10" rx="1.8"/><rect x="138" y="28" width="12.4" height="10" rx="1.8"/><rect x="154.5" y="28" width="12.4" height="10" rx="1.8"/>
+<rect x="9" y="42" width="19" height="10" rx="2"/><rect x="32" y="42" width="83" height="10" rx="2"/><rect x="119" y="42" width="20" height="10" rx="2"/><rect x="143" y="42" width="24" height="10" rx="2"/>
+</g>
+<g transform="translate(103 420) rotate(19)"><rect x="-20" y="-30" width="40" height="60" rx="18" fill="#ACC7C9"/><rect x="-20" y="-32" width="40" height="55" rx="18" fill="#FFF2CD"/><path d="M-20-10h40M0-31v20" fill="none" stroke-width="3"/></g>
+<!-- Exam sheet -->
+<g transform="translate(353 339) rotate(10)">
+<path d="M4 3h131v153H2Z" fill="#FFCF42"/>
+<path d="M-3-5h132v154H-3Z"/>
+<g stroke-width="2.7"><path d="M13 14h56m-56 8h32m52-8h14" fill="none"/>
+<g transform="translate(14 39)"><path d="M0 0h16v16H0Z"/><path d="M5 6l5 6L23-6" fill="none" stroke="#DE5347" stroke-width="4"/><path d="M31 3h51m-51 9h30"/></g><g transform="translate(14 73)"><path d="M0 0h16v16H0Z"/><path d="M5 6l5 6L23-6" fill="none" stroke="#DE5347" stroke-width="4"/><path d="M31 3h51m-51 9h30"/></g><g transform="translate(14 107)"><path d="M0 0h16v16H0Z"/><path d="M5 6l5 6L23-6" fill="none" stroke="#DE5347" stroke-width="4"/><path d="M31 3h51m-51 9h30"/></g>
+</g>
+<g transform="translate(142 11) rotate(18)"><rect x="-6" y="0" width="15" height="104" rx="3" fill="#FFCF42"/><path d="M-6 15H9V5Q9 0 5 0h-7q-4 0-4 5Z" fill="#EF695E"/><path d="M-6 104h15L1 125Z" fill="#FAD2A0"/><path d="m-2 117 3 8 3-8Z" fill="#282422"/><path d="M-6 21H9M1 30v65" stroke-width="2"/></g>
+</g>
+</g>
+</svg>
