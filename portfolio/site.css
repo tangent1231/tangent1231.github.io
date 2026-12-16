@@ -131,6 +131,9 @@ footer {border-top:var(--line) solid;padding:42px 0 72px}
 .footbrand svg {width:100%}
 footer small {font-size:13px;font-weight:700;letter-spacing:.06em}
 #work {position:relative}
+@media (min-width:941px) and (min-height:801px) {
+  #work {scroll-margin-top:clamp(46px,3.6vw,54px)}
+}
 #search {position:absolute;z-index:2;top:-1px;left:50%;translate:-50% -50%;display:grid;place-items:center;width:clamp(60px,5.55vw,86px);aspect-ratio:1;background:var(--ink);color:white;border-radius:50%;border:2.5px solid var(--ink);transition:background-color .25s,color .25s,transform .28s var(--ease)}
 #search svg {width:46%;height:46%;stroke-width:3.8}
 body:has(dialog[open]) {overflow:hidden}
