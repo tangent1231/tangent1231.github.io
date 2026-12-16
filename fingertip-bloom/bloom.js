@@ -1,6 +1,6 @@
 import { createMusic } from './weather-music.js?v=2';
 import { createInterpreter } from './weather-gesture.js?v=2';
-import { createWeather } from './weather.js?v=2';
+import { createWeather } from './weather.js?v=3';
 import { createTracker } from './hand.js';
 
 const $ = s => document.querySelector(s);

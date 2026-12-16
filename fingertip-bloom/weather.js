@@ -255,7 +255,9 @@ export function createWeather(canvas) {
     const imageW=Math.max(w,h*1.7778);
     c.fillStyle='#f6f2e9';c.fillRect(0,0,w,h);
     if(art.naturalWidth)c.drawImage(art,(w-imageW)*.51,0,imageW,h);
-    if(type==='snow' && art.naturalWidth && location.protocol!=='file:'){
+    // An image header exposes dimensions before all pixels have arrived.
+    // Never cache the winter layer from a partially loaded landscape.
+    if(type==='snow' && art.complete && art.naturalWidth && location.protocol!=='file:'){
       if(!winter)winter=snowCover(art);
       c.globalAlpha=.57+.43*snow.cover;
       c.drawImage(winter,(w-imageW)*.51,0,imageW,h);
