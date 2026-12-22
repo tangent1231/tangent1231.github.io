@@ -15,6 +15,7 @@
     next: ['下一個','下一个','Next'],
     filters: ['作品分類','作品分类','Filter projects'],
     all: ['全部','全部','All'],
+    mini: ['小工具','小工具','Mini apps'],
     play: ['互動體驗','互动体验','Interactive'],
     teach: ['課堂','课堂','Teaching'],
     tools: ['創作工具','创作工具','Tools'],
@@ -53,7 +54,44 @@
   // Text in each set is ordered Traditional Chinese, Simplified Chinese, English.
   const pages = 'https://tangent1231.github.io/';
   const github = 'https://github.com/tangent1231/';
+  // Mini apps also appear under their original project categories.
+  const miniApps = [
+    ['sushi', 'play', './tide-sushi/',
+      ['潮汐壽司屋','潮汐寿司屋','Tide Sushi'],
+      ['在霧港鎮開一間壽司屋。煮好醋飯，趁客人還在就把壽司送上桌。','在雾港镇开一间寿司屋。煮好醋饭，趁客人还在就把寿司送上桌。','Run a sushi shop in a foggy port town. Cook the rice, slice the fish and serve each guest in time.'],
+      '經營 经营 模拟 cooking restaurant'],
+    ['oneframe', 'tools', './one-frame/',
+      ['留一格','留一格','One Frame'],
+      ['挑一台復古相機，把今天的照片裝進它的取景框。','挑一台复古相机，把今天的照片装进它的取景框。','Pick a vintage camera and frame a photo from your day in its viewfinder.'],
+      '濾鏡 滤镜 修图 修圖 photo editor'],
+    ['crafts', 'play', './outdoor-crafts/',
+      ['出門學非遺','出门学非遗','A Walk Through Folk Crafts'],
+      ['散步時找一點靈感，回工坊試試竹編、藍染、剪紙和做紙鳶。','散步时找一点灵感，回工坊试试竹编、蓝染、剪纸和做纸鸢。','Take a walk for inspiration, then try bamboo weaving, indigo dyeing, paper cutting or kite making.'],
+      '手作 風箏 风筝 heritage'],
+    ['seagull', 'play', './goodnight-photo-studio/',
+      ['晚安照相館・海鷗','晚安照相馆・海鸥','Goodnight Photo Studio'],
+      ['推開霧港鎮照相館的門，從一張張照片裡找出海鷗的故事。全六章。','推开雾港镇照相馆的门，从一张张照片里找出海鸥的故事。全六章。','Step inside the studio and piece together the story of the seagull, one photo at a time. All six chapters.'],
+      '懸疑 悬疑 解謎 解谜 完整版 mystery puzzle'],
+    ['banquet', 'play', './wedding-banquet/',
+      ['喜宴事務所・第二張主桌','喜宴事务所・第二张主桌','The Second Wedding Table'],
+      ['喜宴為什麼有兩張主桌？翻看舊照片和座位表，走向六章故事的三種結局。','喜宴为什么有两张主桌？翻看旧照片和座位表，走向六章故事的三种结局。','Why were there two head tables? Study the seating plan and wedding photos across six chapters with three endings.'],
+      '霧港鎮 雾港镇 懸疑 悬疑 解謎 解谜 完整版 mystery puzzle banquet'],
+    ['localcolor', 'tools', './local-color/',
+      ['局部繁榮','局部繁荣','Détail'],
+      ['點一下照片裡的胸針或襪子，讓穿搭小細節成為一頁畫報的主角。','点一下照片里的胸针或袜子，让穿搭小细节成为一页画报的主角。','Tap a brooch or a flash of color in your socks to build a magazine page around one detail.'],
+      '特寫 特写 拼图 拼圖 photo editor fashion'],
+    ['funfair', 'play', './fun-fair/',
+      ['園遊會・像素小故事','园游会・像素小故事','A Day at the Fair'],
+      ['帶著兩張票，從校門口出發。逛逛像素攤位，或坐下來看完故事。','带着两张票，从校门口出发。逛逛像素摊位，或坐下来看完故事。','Start at the school gate with two tickets. Explore the pixel-art fair or sit back and watch the story.'],
+      '遊園 游园 pixel art arcade'],
+    ['sodapop', 'play', './soda-pop/',
+      ['人生爽點消消樂','人生爽点消消乐','Soda Pop'],
+      ['點掉相鄰的同類方塊，把早八、開會和失眠一掃而空。十五步內能開幾罐汽水？','点掉相邻的同类方块，把早八、开会和失眠一扫而空。十五步内能开几罐汽水？','Tap matching blocks to clear early starts, meetings and sleepless nights. How many sodas can you pop in 15 moves?'],
+      '消除 解壓 解压 puzzle']
+  ];
+  const miniIds = miniApps.map(([id]) => id);
   const items = [
+    ...miniApps,
     ['bloom', 'play', pages + 'fingertip-bloom/',
       ['指尖花開','指尖花开','Fingertip Bloom'],
       ['攤掌讓花開，揮手讓湖面起風，比個 V 喚來閃電。','摊掌让花开，挥手让湖面起风，比个 V 唤来闪电。','Open your palm to make a peony bloom, wave for wind or make a V for lightning.']],
@@ -108,10 +146,10 @@
     ['cup', 'tools', github + 'ucup-wechat',
       ['Universal Cup 賽事排版','Universal Cup 赛事排版','Universal Cup Editorial'],
       ['為演算法競賽的賽前公告和賽後回顧設計的七款版式。','为算法竞赛的赛前公告和赛后回顾设计的七款版式。','Seven layouts for programming contest announcements and recaps.']]
-  ].map(([id, group, url, names, descriptions]) => ({id, group, url, names, descriptions}));
+  ].map(([id, group, url, names, descriptions, terms]) => ({id, group, url, names, descriptions, terms}));
 
   // Full-width features bookend the project grid.
-  const order = ['bloom','campus','shanban','film','winter','tennis','hat','guangban','fan','stitch','buffett','beat','book','tongchuang','editorial','ict','cup','photo'];
+  const order = ['bloom',...miniIds,'campus','shanban','film','winter','tennis','hat','guangban','fan','stitch','buffett','beat','book','tongchuang','editorial','ict','cup','photo'];
   items.sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id));
 
   const articles = [
@@ -130,7 +168,7 @@
   const locale = languages.includes(localeQuery) ? localeQuery : read('language');
   let lang = Math.max(0, languages.indexOf(locale));
   const t = key => copy[key][lang];
-  const groups = ['all','play','teach','music','tools','photography','saved'];
+  const groups = ['all','mini','play','teach','music','tools','photography','saved'];
   const requestedGroup = new URLSearchParams(location.search).get('category');
   let filter = groups.includes(requestedGroup) ? requestedGroup : 'all';
   const saved = new Set((read('favorites') || '').split(',').filter(id => items.some(item => item.id === id)));
@@ -143,7 +181,7 @@
   const format = n => String(n).padStart(2,'0');
 
   // Five panels stay mounted across a drag, including one spare on each side.
-  const featured = ['bloom','tennis','stitch','shanban','winter','film','guangban','book','fan','beat','buffett','tongchuang','editorial','cup','hat','photo','ict','campus']
+  const featured = ['bloom',...miniIds,'tennis','stitch','shanban','winter','film','guangban','book','fan','beat','buffett','tongchuang','editorial','cup','hat','photo','ict','campus']
     .map(id => items.find(item => item.id === id));
   const track = $('#track');
   let current = 0, drag = null, suppressClick = false, frame = 0, offset = 0;
@@ -271,7 +309,8 @@
       renderGrid();
     }
   });
-  const selection = group => items.filter(item => group === 'all' || item.group === group || (group === 'saved' && saved.has(item.id)));
+  const selection = group => items.filter(item => group === 'all' || item.group === group ||
+    (group === 'mini' && miniIds.includes(item.id)) || (group === 'saved' && saved.has(item.id)));
   const chips = $('#filters'), grid = $('#grid');
   for (const group of groups) {
     const chip = document.createElement('button');
@@ -400,7 +439,8 @@
   function search() {
     const terms = input.value.toLowerCase().trim().split(/\s+/);
     const result = items.filter(item => {
-      const text = [...item.names,...item.descriptions,...copy[item.group],item.id,keywords[item.id],item.url.split('/').filter(Boolean).pop()].join(' ').toLowerCase();
+      const text = [...item.names,...item.descriptions,...copy[item.group],item.id,keywords[item.id],
+        item.terms,miniIds.includes(item.id) ? copy.mini.join(' ') : '',item.url.split('/').filter(Boolean).pop()].join(' ').toLowerCase();
       return terms.every(term => text.includes(term));
     });
     $('#matches').innerHTML = result.map(item =>

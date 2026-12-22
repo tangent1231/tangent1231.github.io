@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>出門學非遺 · 剪紙坊</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./sound.js"></script>
+<script defer src="./scissors.js"></script>
+<script defer src="./bridge.js"></script>
+<script defer src="./lang.js"></script>
+<script defer src="./judge.js"></script>
+<script defer src="./pattern.js"></script>
+<script defer src="./bamboo.js"></script>
+<script defer src="./kite.js"></script>
+<script defer src="./dye.js"></script>
+<script defer src="./magpie.js"></script>
+<script defer src="./butterfly.js"></script>
+<script defer src="./lattice.js"></script>
+<script defer src="./motifs.js"></script>
+<script defer src="./calendar.js"></script>
+<script defer src="./draw.js"></script>
+<script defer src="./table.js"></script>
+<script defer src="./landscape.js"></script>
+<script defer src="./paper.js"></script>
+<script defer src="./journal.js"></script>
+<script defer src="./main.js"></script>
+</head>
+<body>
+<main id="book">
+<section id="home">
+  <div id="map">
+    <img id="village" src="./assets/village.webp" alt="竹林和石橋之間的手藝小村" draggable="false">
+    <div class="mist"></div>
+    <div class="spark" id="spark"></div>
+    <button class="place bamboo" data-to="bamboo"><i></i>竹編坊</button>
+    <button class="place dye" data-to="dye"><i></i>藍染坊</button>
+    <button class="place kite" data-to="kite"><i></i>紙鳶坊</button>
+    <button class="door" id="door" aria-label="走進剪紙坊" data-to="lesson"></button>
+    <button class="place red" data-to="lesson"><i></i>剪紙坊 <b>›</b></button>
+  </div>
+  <div id="logo"><h1>出門學非遺</h1><span class="seal">山<br>行</span>
+    <p>散一次步，學一招手藝</p></div>
+  <footer>
+    <div class="line"><i></i><b>今日同題</b><i></i></div>
+    <button id="entry" data-to="challenge"><i data-icon="sun"></i>今日同題<i data-icon="across"></i></button>
+    <div id="nav">
+    <button data-to="workshops"><i data-icon="fold"></i>選工坊</button>
+    <button data-to="rank"><i data-icon="rank"></i>手藝榜</button>
+    <button data-to="album"><i data-icon="book"></i>我的手帖</button>
+    </div>
+  </footer>
+</section>
+<section id="studio" hidden>
+  <div id="room"></div>
+  <header><button class="round" data-to="home" aria-label="返回村落"><i data-icon="back"></i></button>
+  <div><h2 id="roomtitle">剪紙坊</h2><small id="subtitle">連紋剪紙 · 手牽手</small></div>
+  <button class="round" data-to="help" aria-label="請教師傅"><i data-icon="teacher"></i></button></header>
+  <div id="steps"><span>摺紙</span><em></em><span>下剪</span><em></em><span>展紙</span><em></em><span>入景</span></div>
+  <div id="bench">
+    <canvas id="work" aria-label="摺紙與剪紙操作區"></canvas>
+    <canvas id="table" hidden></canvas>
+    <div id="badges"></div>
+    <div id="tools">
+      <button data-to="undo"><i data-icon="undo"></i>撤回</button>
+      <button data-to="switch"><i data-icon="cut"></i><span>自由剪</span></button>
+      <button data-to="reset"><i data-icon="reset"></i>重來</button>
+    </div>
+  </div>
+  <div id="panel" class="paper">
+    <div id="levels" hidden></div>
+    <div id="info"></div>
+    <div id="actions"></div>
+  </div>
+</section>
+<button id="language" class="round" data-to="languages" aria-label="切換語言" aria-haspopup="dialog"><i data-icon="globe"></i><span>繁</span></button>
+<button id="sound" class="round" aria-label="關閉音效" data-to="mute"><i data-icon="sound"></i></button>
+<div id="shade" hidden><div id="sheet" class="paper" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <button class="round" id="close" data-to="close" aria-label="關閉"><i data-icon="close"></i></button><h2 id="sheetTitle"></h2>
+  <div id="content"></div>
+</div></div>
+<div role="status" id="toast" hidden></div>
+<input type="file" id="photo" accept="image/*" hidden>
+<input type="file" id="camera" accept="image/*" capture="environment" hidden>
+<noscript>請開啟 JavaScript 體驗剪紙。</noscript>
+</main>
+</body></html>

@@ -344,8 +344,7 @@ dialog::backdrop {background:#0008;backdrop-filter:blur(4px)}
   .welcome-center .brand span {font-size:clamp(12px,2.35vw,18px)}
   .welcome-center img {width:clamp(135px,26vw,195px)}
   #grid {row-gap:42px}
-  #filters {display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-between;column-gap:5px}
-  #filters button[data-group=saved] {display:none}
+  #filters {display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;column-gap:5px}
   #saved[aria-pressed=true] {border-radius:50%;background:#ffed93}
 }
 @media (max-width:600px) {
@@ -370,6 +369,13 @@ dialog::backdrop {background:#0008;backdrop-filter:blur(4px)}
 @media (max-width:370px) {
   #filters button {font-size:12px}
   #filters sup {font-size:9px}
+}
+@media (max-width:530px) {
+  #filters .icon,html:lang(en) #filters sup {display:none}
+  html:lang(en) #filters button {font-size:clamp(11px,3.3vw,14px)}
+}
+@media (max-width:400px) {
+  #filters sup {display:none}
 }
 @media (max-height:520px) {
   .welcome-center {gap:11px}

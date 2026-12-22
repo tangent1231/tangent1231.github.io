@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>人生爽点消消乐</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="viewport">
+<main id="game">
+<header><span class="badge">★ 2026 年末特别版</span>
+<button id="sound" aria-label="关闭音效"><svg viewBox="0 0 28 28"><path d="M3 11h5l6-5v16l-6-5H3z" fill="currentColor"/><path id="waves" d="M18 10q4 4 0 8m4-12q8 8 0 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+<button id="rankOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0zM7 6H2q0 7 6 7m9-7h5q0 7-6 7m-4 2v5m-5 1h10" fill="#ffd355" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>排行</button><button id="help">玩法 <b>?</b></button></header>
+<section class="hero">
+<h1><span>人生爽点</span><strong>消消乐<span>!</span></strong></h1>
+<svg class="soda" viewBox="0 0 170 147" aria-hidden="true">
+<g fill="none" stroke="#181619" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#fff9e9" d="M5 44l16 4 8-23 3 23 15-11-3 18 27 6-37 16z"/>
+<path fill="#faf6e9" d="M119 51l19-25-3 25 29-6-20 17 18 9-27 3"/>
+<circle cx="67" cy="24" r="6" fill="#fff"/><circle cx="100" cy="9" r="4" fill="#fff"/>
+<path d="M82 36Q67 19 78 14Q85 11 82 36M110 34Q107 15 122 12Q135 14 110 34" fill="#ff322c"/>
+<g transform="rotate(16 90 95)">
+<path d="M35 78q4 20-2 27l-1 19Q88 162 150 126l-2-26q-9-9-6-22" fill="#ed2529"/>
+<path d="M44 90q3 14-2 21v11" stroke="white" stroke-width="6"/>
+<path d="M131 98l6 22" stroke="#941a22" stroke-width="9"/>
+<ellipse cx="89" cy="78" rx="58" ry="32" fill="#f9f8ef"/><ellipse cx="89" cy="78" rx="51" ry="26" fill="#c7c5c0" stroke-width="2.2"/>
+<path d="M75 78q-8 19 9 21 26 3 23-15l-3-7" fill="#191719"/>
+<path d="M57 66q10-9 27-9m-35 17 1-2m75 14q7-5 5-13" stroke="#fff" stroke-width="4"/>
+<g id="tab"><path d="M78 83q-10-9-10-36q-2-17 20-18 19 0 19 15l-5 33q-1 12-24 6Z" fill="#fffcf1"/><path d="M78 51q-4-14 10-14 15 0 9 16l-2 4H81Z" fill="#e9252a"/><ellipse cx="89" cy="72" rx="7" ry="5" fill="#aaa"/></g>
+</g><path fill="#ffcf4a" d="M145 84l4 13 14 5-14 5-4 14-5-14-14-5 14-5Z"/><circle cx="20" cy="94" r="5" fill="white"/>
+</g></svg>
+<button id="topCan" aria-label="拉环清屏" hidden>点我开罐</button></section>
+<div class="score"><div>爽点 <b id="points">0</b></div><div>剩余 <b id="moves">15</b> 步</div></div>
+<div class="playarea"><div id="board" aria-label="消除区"></div>
+</div>
+<div id="hint" role="status">点掉相邻的 2 个或更多相同方块</div>
+<button id="openCan"><span class="ring"></span><span id="action">攒气泡</span><span class="gauge"><i></i></span><b id="charge">0 / 20</b></button>
+<footer>无糖可口可乐 <i>✦</i> 自在畅爽我选无糖</footer>
+<div id="burst" role="status" hidden>
+<div id="closeUp"><b id="burstTitle">开罐啦！</b><div id="canArt"></div>
+<div class="reward"><strong id="burstScore">+250</strong><small id="burstSub">一口气清掉 25 个不爽</small></div></div>
+</div>
+<div id="effects" aria-hidden="true"></div>
+</main></div>
+<div id="overlay" hidden>
+<section id="rules" class="card" hidden>
+<h2>把不爽点掉！</h2>
+<p>横竖相连的同类方块，凑够 <b>2 个</b> 就能点掉。一次消掉越多，爽点越高。</p>
+<p>每局 <b>15 步</b>。每消一块攒一个气泡，攒满 <b>20 个</b>，轻点或上拉拉环就能免费清屏。最后一步攒满会自动开罐。</p>
+<label for="custom">想把「开会」换成什么？</label>
+<div class="inputrow"><input id="custom" maxlength="4" placeholder="例如 堵车" autocomplete="off"><button id="resetWord">恢复</button></div>
+<small id="note">最多四个字，改词会重新开局。</small>
+<button class="primary" id="resume">继续玩</button>
+<button class="plain" id="restart">重新开局</button>
+</section>
+<section id="result" hidden><img id="poster" alt="本局不爽清除报告"><button id="resultRank"><span id="rankSummary"></span>　查看排行 ›</button><div class="buttons"><button id="save">保存战报</button><button id="post" class="primary">发笔记</button></div>
+<button id="again" class="plain">再来一局 ↻</button></section>
+<section id="ranks" class="card" hidden>
+<div class="rankhead"><h2>爽点排行榜</h2><button id="rankClose" aria-label="关闭排行榜">×</button></div>
+<div id="periods"><button data-period="local">我的战绩</button><button data-period="day" hidden>今日榜</button><button data-period="all" hidden>总榜</button></div>
+<div id="standing" aria-live="polite"></div><div id="rankRows"></div>
+<div id="rankFooter"></div>
+<button id="retryRank" hidden>重新加载</button>
+<div id="join" hidden><button class="primary" id="submitScore">用本局成绩上榜</button><small>小红书昵称和爽点将公开展示</small></div>
+</section>
+</div><div id="toast" role="status" hidden></div>
+<script src="./rank.js"></script>
+<script src="./game.js"></script>
+</body></html>

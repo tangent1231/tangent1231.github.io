@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1800" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="white"/>
+<defs>
+  <g id="ice">
+    <path fill="currentColor" d="M-41-26Q-41-39-27-39H27Q41-39 41-24V30Q41 43 27 43H-27Q-41 43-41 30Z"/>
+    <path fill="white" fill-opacity=".3" stroke-width="2.8" d="M-41-25Q-41-39-27-39H27Q41-39 41-25V20Q41 33 27 33H-27Q-41 33-41 20Z"/>
+    <path fill="none" stroke="white" stroke-width="5" d="M-30-16V-20Q-30-29-21-29H-11"/>
+  </g>
+  <g id="hiccup">
+    <use href="#ice" color="#F9C344"/>
+    <path fill="none" d="m-22-6 10 4-10 5M21-6 11-2l10 5M-9 15Q0 7 10 15"/>
+  </g>
+  <g id="tired">
+    <use href="#ice" color="#76C4E5"/>
+    <path fill="none" d="M-23-4q6 7 13 0M10-4q6 7 13 0"/>
+    <ellipse cy="12" rx="5" ry="7" fill="#282422" stroke="none"/>
+    <path d="M23-25Q13-12 23-11Q32-13 23-25Z" fill="white" stroke-width="2.3"/>
+  </g>
+  <g id="loop">
+    <use href="#ice" color="#8CC79D"/>
+    <path fill="none" stroke-width="3" d="M-17-3q4-4 5 0t-6 4q-10-2-5-10t15 1M15-3q4-4 5 0t-6 4q-10-2-5-10t15 1M-12 15l6-5 5 5 7-5 6 5"/>
+  </g>
+  <g id="surprise">
+    <use href="#ice" color="#FA8F89"/>
+    <circle cx="-15" cy="-3" r="7"/><circle cx="15" cy="-3" r="7"/>
+    <path d="M-14-4v2M14-4v2M-7 15q7-9 14 0" fill="none" stroke-width="3.1"/>
+  </g>
+  <g id="burst"><path d="M0-18C2-6 5-3 16 0C5 3 3 5 0 18C-3 5-6 3-16 0C-5-3-2-6 0-18Z" fill="#FFCF42" stroke-width="3.2"/></g>
+</defs>
+<g fill="white" stroke="#282422" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.8">
+  <!-- Rising fizz and a lifted ring pull -->
+  <path d="M301 200C319 147 269 138 285 124C297 113 312 150 322 156C322 118 304 76 321 74C343 72 327 127 340 144C356 102 398 98 397 118C395 132 359 126 355 173L331 201Z" fill="#A8DBF3"/>
+  <path d="M334 173c-5-21-26-20-32-5-16-10-35 8-22 24 9 8 32 7 48-4 22 6 50-3 51-14 1-12-12-19-23-11-6-8-17-7-22 10Z"/>
+  <circle cx="367" cy="91" r="8" fill="#b8e4f9"/><circle cx="260" cy="105" r="6" fill="#b8e4f9"/>
+  <path d="M352 193c-4-13 14-30 41-37 27-6 31 13 15 25-14 12-45 19-56 12Z" fill="#c9d1cf"/>
+  <path d="M367 183c0-5 22-17 30-15q8 4-4 10-18 10-26 5Z"/>
+  <!-- Unbranded soda tin -->
+  <g transform="translate(326 190) rotate(-13)">
+    <path d="M-59 1q2 11-7 19-12 8-12 23v177q2 15 18 25v5c0 19 120 19 120 0v-5q16-10 18-25V43q0-15-12-23-9-8-7-19Z" fill="#ef614b"/>
+    <path d="M-59 244q63 18 118 0v6c0 19-118 19-118 0Z" fill="#cfdbde"/>
+    <path d="M-60 0q60 15 120 0v6q-60 19-120 0Z" fill="#ccd3d7"/>
+    <ellipse rx="60" ry="11" fill="#f6f9f9"/>
+    <ellipse cx="-23" cy="0" rx="18" ry="5" fill="#282422" stroke="none"/>
+    <path d="M-63 34q51 13 126 1m-126 187q57 15 124-1" fill="none" stroke="#ae4435" stroke-width="2.9"/>
+    <path d="M-77 120C-13 138 3 62 77 76v43C12 103-6 174-77 163Z" stroke="none" fill="white"/>
+    <circle r="43" cy="118" fill="#FFCF42"/>
+    <path d="M11 84-23 123H-4L-13 151 23 111H3Z"/>
+    <path d="M59 51v9m0 78v46" stroke="white" stroke-width="6"/>
+    <g stroke-width="2.5" fill="#fac0aa"><path d="M34 163q-14 21-1 21 13-2 1-21Z"/><path d="M49 191q-9 14-1 15 9 0 1-15Z"/><path d="M20 49q-11 17 0 18 11-1 0-18Z"/></g>
+  </g>
+  <!-- A group of matching tiles has sprung loose -->
+  <g transform="translate(146 229) rotate(-13)"><use href="#hiccup"/></g>
+  <g transform="translate(213 149) rotate(16)"><use href="#hiccup"/></g>
+  <g transform="translate(251 261) rotate(10)"><use href="#hiccup"/></g>
+  <path d="m100 153-15-11m39-3-9-24m31 29 4-16m47 103 6-14m17 7 10-17" fill="none"/>
+  <g transform="translate(127 361) rotate(-5)"><use href="#tired"/></g>
+  <g transform="translate(220 363) rotate(3)"><use href="#loop"/></g>
+  <g transform="translate(310 361) rotate(-3)"><use href="#surprise"/></g>
+  <g transform="translate(127 450) rotate(4)"><use href="#surprise"/></g>
+  <g transform="translate(218 452) rotate(-2)"><use href="#tired"/></g>
+  <g transform="translate(309 452) rotate(2)"><use href="#loop"/></g>
+  <g transform="translate(412 458) rotate(13)"><use href="#loop"/></g>
+  <path d="M95 504h237m22 0h93m20-28 22 4m-29-19 15-7" fill="none"/>
+  <use href="#burst" transform="translate(459 162)"/>
+  <use href="#burst" transform="translate(497 360) scale(.9)"/>
+  <use href="#burst" transform="translate(184 302) scale(.65)"/>
+  <path d="M471 248q26-27 34-16c9 15-8 17-34 16Zm11 22c9-5 34-1 32 9-3 14-19 0-32-9Z" fill="#9ad8ec" stroke-width="3.3"/>
+  <circle cx="86" cy="289" r="7" fill="#b8e4f9" stroke-width="3"/>
+  <circle cx="498" cy="414" r="8" fill="#b8e4f9" stroke-width="3"/>
+</g>
+</svg>

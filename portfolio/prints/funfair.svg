@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1800" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="white"/>
+<defs>
+  <g id="cabin" stroke-width="3.2">
+    <path d="M0-4V12" fill="none"/><circle r="4" fill="#282422"/>
+    <path d="M-18 21v16q0 11 10 11H8q10 0 10-11V21Z" fill="currentColor"/>
+    <path d="M-18 21h36v13h-36Z" fill="#e3f5ff"/>
+    <path d="M-19 22q-3 0-2-4 2-8 11-8h20q9 0 11 8 1 4-2 4Z" fill="currentColor"/>
+    <path d="M0 23v10" stroke-width="2.3"/>
+  </g>
+  <g id="spoke" fill="none">
+    <path d="M0-142V142" stroke-width="3.1"/>
+    <path d="M-84-115 0-22 84-115M-84 115 0 22 84 115" stroke="#808a8d" stroke-width="1.9"/>
+  </g>
+  <g id="star">
+    <path d="m0-15 4 10 12 1-9 8 3 11-10-6-10 6 3-11-9-8 12-1Z" fill="#FFCF42" stroke-width="2.9"/>
+  </g>
+  <g id="ticket">
+    <path d="M-70-32H69v19c-16 0-16 26 0 26v19H-70V13c16 0 16-26 0-26Z" fill="currentColor"/>
+    <path d="M38-31v62" stroke-dasharray="5 6" fill="none" stroke-width="2.8"/>
+    <path d="M-55-22h83v44h-83q18-22 0-44Z" stroke-width="2.5"/>
+    <use href="#star" transform="translate(-10 0)"/>
+    <path d="M47-19h9m-9 38h9" fill="none" stroke-width="3.4"/>
+  </g>
+</defs>
+<g stroke="#282422" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" fill="white">
+  <!-- Fleeting clouds and an afternoon sun -->
+  <circle cx="156" cy="144" r="38" fill="#FFCF42"/>
+  <path d="M81 179c-9-4-5-21 11-20 0-18 23-27 37-13 14-7 32-2 33 15 15-2 23 11 16 18Z"/>
+  <path d="m151 84 1-13m-36 27-11-13m-6 40-18-4m109-19 10-12M458 84q9-10 18-3 1-10 16-13m-2 29q6-7 13-4 2-7 11-8" fill="none"/>
+  <!-- Wheel and double ring -->
+  <g transform="translate(348 224)">
+    <circle r="142" fill="#b2dfef"/>
+    <circle r="129"/>
+    <g>
+      <use href="#spoke"/><use href="#spoke" transform="rotate(36)"/><use href="#spoke" transform="rotate(72)"/><use href="#spoke" transform="rotate(108)"/><use href="#spoke" transform="rotate(144)"/>
+    </g>
+    <path d="M-101 203-8 1H8l93 202H81L0 33-81 203Z" fill="#388cc5"/>
+    <path d="M-49 125h98l6 12H-55Z" fill="#388cc5"/>
+    <circle r="30" fill="#FFcf42"/>
+    <path d="M0-19C-6-4-6-4-19 0-5 4-5 5 0 19 4 5 5 5 19 0 5-4 4-4 0-19Z" fill="white" stroke-width="3"/>
+    <use href="#cabin" transform="translate(0 -142)" color="#f87541"/>
+    <use href="#cabin" transform="translate(83 -115)" color="#ffcf42"/>
+    <use href="#cabin" transform="translate(135 -44)" color="#62aa77"/>
+    <use href="#cabin" transform="translate(135 44)" color="#f87541"/>
+    <use href="#cabin" transform="translate(83 115)" color="#388cc5"/>
+    <use href="#cabin" transform="translate(0 142)" color="#ffcf42"/>
+    <use href="#cabin" transform="translate(-83 115)" color="#62aa77"/>
+    <use href="#cabin" transform="translate(-135 44)" color="#ffcf42"/>
+    <use href="#cabin" transform="translate(-135 -44)" color="#388cc5"/>
+    <use href="#cabin" transform="translate(-83 -115)" color="#62aa77"/>
+  </g>
+  <!-- A garden behind the entrance -->
+  <path d="M273 433q-7-35 21-29c4-17 30-25 42 0 11-10 24-7 26 3 5-17 30-20 38-9 2-22 31-35 47-17 4-22 34-30 45-6 18-5 29 13 23 24 14 1 15 24 3 34Z" fill="#62aa77"/>
+  <path d="M82 434h443m-75-41 5-6m-14 16-8-7m49-10 7-6m7 31-6-10" stroke-width="3.1" fill="none"/>
+  <!-- Carnival cart and its candy apples -->
+  <path d="M111 280h11v107h-11Zm151-2h11v111h-11Z" fill="#e9af63"/>
+  <path d="M104 367h176v78q0 11-9 11H113q-9 0-9-11Z" fill="#f8c559"/>
+  <rect x="91" y="358" width="201" height="16" rx="6" fill="#388cc5"/>
+  <path d="M132 388h119v46H132Z" fill="#ffe4a8"/>
+  <path d="M155 410h12m52 0h12" fill="none"/>
+  <use href="#star" transform="translate(193 409)"/>
+  <path d="m134 326 23 25m7-33 1 35m31-31-22 32" stroke-width="4.2" fill="none"/>
+  <g fill="#ef604e" stroke-width="3.2"><circle cx="137" cy="320" r="13"/><circle cx="164" cy="310" r="13"/><circle cx="190" cy="324" r="13"/></g>
+  <path d="m132 316 2-2m24-7 3-3m23 16 2-2" stroke="white" stroke-width="3"/>
+  <path d="M143 339h40l-4 19h-32Z" fill="#b4e0f6"/>
+  <path d="M217 323q-8-9-1-14 4-17 17-8 8-5 15 4 9 3 4 13 1 11-13 14h-12Z" fill="#ffabc0"/>
+  <path d="M228 330h9v22h-9Z" fill="#d9a579"/>
+  <path d="M209 343h44l-5 15h-34Z" fill="#83cdb2"/>
+  <!-- Scalloped red and white canopy -->
+  <path d="M193 232v-34l-44 9 44 12" fill="#f87541"/>
+  <path d="M84 264q43-8 109-45 48 33 105 45v11q0 17-21 17t-21-17q0 17-21 17-22 0-22-17 0 17-21 17-22 0-22-17 0 17-22 17-21 0-21-17 0 17-22 17-21 0-21-17Z"/>
+  <path d="M84 264q43-8 109-45-40 34-66 45v11q0 17-22 17-21 0-21-17Zm86 0 23-45 20 45v11q0 17-21 17-22 0-22-17Zm86 0q-29-13-63-45 48 33 105 45v11q0 17-21 17t-21-17Z" fill="#f87541" stroke-width="3.4"/>
+  <path d="M85 264h211"/>
+  <g transform="translate(142 454)"><circle r="25"/><circle r="12" fill="#388cc5"/></g>
+  <g transform="translate(245 454)"><circle r="25"/><circle r="12" fill="#388cc5"/></g>
+  <path d="M99 480h173m116 37h112" fill="none"/>
+  <!-- Two passes kept from the fair -->
+  <use href="#ticket" color="#ffcf42" transform="translate(363 444) rotate(-21)"/>
+  <use href="#ticket" color="#72bfdc" transform="translate(407 468) rotate(12)"/>
+  <path d="m489 451 11-8m-5 23 20-4m-13 19 8 4" fill="none"/>
+</g>
+</svg>

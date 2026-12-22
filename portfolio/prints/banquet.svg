@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1800" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="white"/>
+<defs>
+  <g id="lamp">
+    <path d="M-15-45h30v11h-30zm0 79h30v11h-30z" fill="#ffd156"/>
+    <path d="M0-34C-60-34-60 34 0 34S60-34 0-34Z" fill="#f45f48"/>
+    <path d="M-8-33C-35-17-32 19-8 33m16 0C32 19 35-17 8-33M0-32v65" stroke="#91382a" fill="none" stroke-width="2.7"/>
+    <path d="M-39-14q32-12 78 0m0 28q-39 12-78 0" stroke="#ffcf42" fill="none" stroke-width="3.6"/>
+    <path d="M0 46v10m-6 3-2 23m8-23v26m6-26 2 23" fill="none"/>
+    <circle cy="56" r="6" fill="#faaf37"/>
+  </g>
+  <g id="seat">
+    <path d="M-47 15v-70q0-35 47-35t47 35v70Z" fill="#fccb8d"/>
+    <path d="M-35 5v-58q0-25 35-25t35 25V5Z" fill="#fff9e6"/>
+    <path d="M-48-44q47 12 96 0v16q-48 14-96 0z" fill="#f36a55"/>
+    <path d="M-4-33l-19 47 11-3 6 9 8-44 10 41 7-8 12 3-25-48Z" fill="#ed513d"/>
+    <path d="M0-33q-36-30-33-7-4 32 33 13 35 17 33-8 1-28-33 2Z" fill="#f87541"/>
+    <rect x="-7" y="-37" width="14" height="14" rx="5" fill="#ffcf42"/>
+  </g>
+  <g id="bowl">
+    <ellipse cy="18" rx="35" ry="9"/>
+    <path d="M-26-4q4 27 26 26Q22 22 26-4Z" fill="#c3e8f1"/>
+    <ellipse cy="-4" rx="26" ry="7"/>
+    <path d="M-21 8Q0 20 21 8" fill="none" stroke="#388cc5" stroke-width="3"/>
+  </g>
+  <g id="flower">
+    <path d="M0-10C-13-30-30-8-17 0-33 10-13 25-4 14 6 32 24 16 14 5 38 2 21-20 10-11Q6-23 0-10Z" fill="currentColor" stroke-width="3"/>
+    <circle r="5" fill="#ffcf42" stroke-width="2.6"/>
+  </g>
+</defs>
+<g fill="#fff" stroke="#282422" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M127 82v65m346-65v65" fill="none"/>
+  <path d="M178 158Q300 34 422 158v164H178Z" fill="#fff3d6" stroke="none"/>
+  <path d="M181 260v-42a119 119 0 0 1 238 0v42m-228 0v-42a109 109 0 0 1 218 0v42" stroke-width="3" fill="none"/>
+  <path d="M285 100v20l-39 19-18-15m87-24v20l39 19 18-15m-175 54 22 10 27-27v-22m159 39-22 10-29-27v-22M288 139h24l12 12-24 24-24-24Z" fill="none" stroke-width="2.6"/>
+  <path d="M300 120v18M188 201l30 8m194-8-30 8" fill="none" stroke-width="2.6"/>
+  <use href="#lamp" x="127" y="161"/><use href="#lamp" x="473" y="161"/>
+  <g transform="translate(227 276) rotate(-7)"><use href="#seat"/></g>
+  <g transform="translate(373 276) rotate(7)"><use href="#seat"/></g>
+  <!-- Round table with a draped red cloth -->
+  <path d="M84 318Q76 444 89 452c25 18 49 16 72 28 53 29 86 23 140 23 43 0 87 4 138-23 22-12 47-9 72-28q13-13 5-134z" fill="#f4654e"/>
+  <path d="M85 431q17 16 56 19c27 3 45 43 159 40s137-35 159-40q39-5 56-19" fill="none" stroke="#ffca54" stroke-width="6"/>
+  <path d="M138 368l-5 59m29-47q3 36-3 79m86-61 2 59m115-59-3 72m85-92q-4 29 2 72m17-80 4 52" stroke="#a73931" fill="none" stroke-width="3"/>
+  <ellipse cx="300" cy="323" rx="219" ry="88" fill="#fffaf0"/>
+  <ellipse cx="300" cy="320" rx="203" ry="78" fill="#ffe4ad" stroke-width="2.8"/>
+  <ellipse cx="300" cy="315" rx="139" ry="54" fill="#fff" stroke-width="2.8"/>
+  <!-- Centrepiece with peonies -->
+  <path d="M290 261q-39-5-58-38 28-3 58 21-16-30-5-51 28 16 26 49 15-22 54-20-21 36-59 39Z" fill="#62aa77"/>
+  <path d="M300 263q-7-38-39-60m46 59q3-33 29-55" fill="none"/>
+  <g color="#ffb2a5"><use href="#flower" x="275" y="224"/></g>
+  <g color="#f36a48"><use href="#flower" x="322" y="228"/></g>
+  <g color="#f36a48" transform="translate(298 206) scale(1.14)"><use href="#flower"/></g>
+  <g color="#fff7eb" transform="translate(300 237) scale(.78)"><use href="#flower"/></g>
+  <path d="M271 253q-1 23 13 34h32q15-13 13-34z" fill="#8dcec1"/>
+  <path d="M275 266h50" stroke-width="3"/>
+  <!-- Teapot and cups -->
+  <g transform="translate(174 289) rotate(-6)">
+    <path d="M-20-15Q-56-30-45-4q7 12 23 13" stroke-width="11" fill="none"/>
+    <path d="M-20-15Q-56-30-45-4q7 12 23 13" stroke="#fff" stroke-width="4" fill="none"/>
+    <path d="M-18-23Q-56 18-8 21q39 5 36-20l13-6 15-25-14-3Q35-17 25-13l-6-10Z" fill="#fff"/>
+    <path d="M-23-22q-2-9 23-9t23 9Z" fill="#72b7df"/>
+    <circle cy="-34" r="5" fill="#ffcf42"/>
+    <path d="M-28 5q28 12 56 0" fill="none" stroke="#388cc5"/>
+    <path d="M0-17l10 9L0 0-10-8z" fill="#e96e48" stroke-width="2.7"/>
+  </g>
+  <g transform="translate(423 287) scale(.88)"><use href="#bowl"/></g>
+  <g transform="translate(164 347)"><use href="#bowl"/></g>
+  <g transform="translate(436 347)"><use href="#bowl"/></g>
+  <path d="M229 388l-48-66m55 63-44-65m176 64 43-65m-37 69 48-65" fill="none" stroke-width="3.8"/>
+  <!-- Whole fish, scallions and sliced citrus -->
+  <ellipse cx="300" cy="326" rx="83" ry="27" fill="#abdbe6"/>
+  <ellipse cx="300" cy="324" rx="72" ry="20" stroke-width="2.8"/>
+  <path d="M246 321q27-31 80-6l23-11-5 13 9 15-27-7q-47 23-80-4Z" fill="#ff9961"/>
+  <path d="M266 310q10 12 0 21m19-19-6 7m19-5-5 7m18-5-5 7M256 320h1" fill="none" stroke-width="3"/>
+  <path d="M265 338l25-9m-6 12 28-10" stroke="#348f65"/>
+  <path d="M277 384h46l5 19h-56z" fill="#f26948"/>
+  <path d="M278 384l22 13 22-13" fill="none" stroke-width="2.8"/>
+  <circle cx="300" cy="397" r="4.5" fill="#ffcf42" stroke-width="2.5"/>
+  <path d="M110 259l8 8m365-4 8-8M97 252l-11-5m419 0 10-6m-329 248h-43m76 21h20m16 0h99m33-12h32" fill="none"/>
+</g></svg>

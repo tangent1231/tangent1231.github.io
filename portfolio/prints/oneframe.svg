@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1800" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="white"/>
+<defs>
+ <clipPath id="lcd"><rect x="17" y="63" width="219" height="136" rx="5"/></clipPath>
+</defs>
+<g fill="white" stroke="#282422" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+ <!-- Photo print tucked behind the compact -->
+ <g transform="translate(126 130) rotate(-14)">
+  <rect width="204" height="184" rx="4" fill="#fffdf5"/>
+  <path d="M13 14H191V150H13Z" fill="#ffdb96"/>
+  <circle cx="127" cy="54" r="23" fill="#ff7846" stroke-width="3.2"/>
+  <path d="M13 93L45 67L63 74L93 42L110 61L135 88L159 72L191 92V150H13Z" fill="#62aa77"/>
+  <path d="M65 72L93 42L123 74L101 69L94 75L85 65L73 77Z" fill="#fffef5" stroke-width="2.8"/>
+  <path d="M22 42Q30 40 36 47Q41 38 51 39M60 31Q67 30 70 36Q74 28 82 30" fill="none" stroke-width="2.8"/>
+  <path d="M19 125Q112 96 186 107L191 150H13V129Z" fill="#388cc5"/>
+ </g>
+ <!-- Woven wrist strap -->
+ <path d="M465 317C557 329 517 505 421 505C354 505 367 465 399 469S459 500 490 412Q515 337 461 337Z" fill="#f87541"/>
+ <path d="M477 326C538 367 483 509 399 493" fill="none" stroke="#fff6d1" stroke-dasharray="5 7" stroke-width="2.8"/>
+ <!-- The back of the camera -->
+ <g transform="translate(124 181) rotate(8)">
+  <rect x="-12" y="65" width="27" height="22" rx="6" fill="#8a928d"/>
+  <rect x="345" y="67" width="35" height="21" rx="6" fill="#899693"/>
+  <rect x="352" y="72" width="22" height="10" rx="3" stroke-width="2.4"/>
+  <rect x="26" y="-13" width="50" height="20" rx="4" fill="#e7e8df"/>
+  <rect x="225" y="-9" width="35" height="19" rx="5" fill="#f87541"/>
+  <rect x="281" y="-17" width="57" height="25" rx="6" fill="#ffcf42"/>
+  <path d="M290-13v11m8-11v11m8-11v11m8-11v11m8-11v11m8-11v11" stroke-width="2.6"/>
+  <rect y="1" width="363" height="230" rx="24" fill="#5ca297"/>
+  <rect width="363" height="221" rx="22" fill="#a5d7c7"/>
+  <path d="M0 47V23Q0 0 23 0H339Q363 0 363 23V47Z" fill="#fff9e8"/>
+  <rect x="15" y="10" width="55" height="26" rx="7" fill="#42443e"/>
+  <rect x="24" y="15" width="33" height="15" rx="3" fill="#92cee1" stroke-width="2.5"/>
+  <path d="M29 25L35 20" stroke="white" stroke-width="2.4"/>
+  <circle cx="87" cy="24" r="6" fill="#f87541" stroke-width="2.8"/>
+  <path d="M197 20h20m-20 8h20" stroke-width="2.6"/>
+  <rect x="270" y="11" width="74" height="26" rx="12" fill="#e0ddcf"/>
+  <circle cx="331" cy="24" r="12" fill="#ffcf42"/>
+  <path d="M281 24h8m9-4v8m-4-4h8" fill="none" stroke-width="2.5"/>
+  <rect x="9" y="55" width="235" height="152" rx="9" fill="#393d3c"/>
+  <!-- Seaside lighthouse in the viewfinder -->
+  <g clip-path="url(#lcd)">
+   <rect x="17" y="63" width="219" height="136" fill="#beeafa" stroke="none"/>
+   <circle cx="66" cy="96" r="19" fill="#ffcf42" stroke-width="2.8"/>
+   <path d="M9 114Q15 106 29 109Q36 88 58 108Q75 107 79 119H9Z" stroke-width="2.7"/>
+   <path d="M101 90Q109 89 114 96Q118 87 128 88M84 106Q90 105 94 110Q98 105 105 105" fill="none" stroke-width="2.7"/>
+   <path d="M8 153L42 125L66 143L92 128L135 148L156 147V168H10Z" fill="#77ad85" stroke-width="2.8"/>
+   <path d="M10 150H250V206H10Z" fill="#388cc5" stroke-width="3"/>
+   <path d="M157 162L163 101H182L189 162Z" fill="#fffdf8" stroke-width="3"/>
+   <path d="M161 119L185 119L187 133H159Z" fill="#f47647" stroke-width="2.6"/>
+   <path d="M154 106H191V99H154Z" fill="#fff9de" stroke-width="2.7"/>
+   <path d="M161 98V83H184V98Z" fill="#ffdf7c" stroke-width="2.7"/>
+   <path d="M155 84L172 72L190 84Z" fill="#ef6946" stroke-width="2.7"/>
+   <path d="M172 72V67M172 86V98" fill="none" stroke-width="2.4"/>
+   <path d="M126 166Q137 143 149 151Q154 141 164 147Q181 142 192 147Q205 134 219 138Q224 127 244 127V170Z" fill="#62aa77" stroke-width="3.1"/>
+   <path d="M128 168Q154 158 185 163Q219 157 248 151V188Q177 185 128 168Z" fill="#f8d395" stroke-width="2.8"/>
+   <path d="M33 178L71 178L65 186H42Z" fill="#f87541" stroke-width="2.5"/>
+   <path d="M53 177V145L70 171H54ZM48 153L35 172H48Z" fill="#fffefb" stroke-width="2.3"/>
+   <path d="M82 164H105M26 158H39M95 180H129M142 191H161M36 192H59M192 190H212" stroke="#e4f9ff" stroke-width="3.1"/>
+  </g>
+  <rect x="17" y="63" width="219" height="136" rx="5" fill="none" stroke-width="2.3"/>
+  <!-- Playback and four-way dial -->
+  <rect x="265" y="60" width="27" height="23" rx="8" fill="#fff9e8" stroke-width="3"/>
+  <path d="M276 66L284 72L276 77Z" fill="#282422" stroke-width="1.7"/>
+  <circle cx="329" cy="72" r="11" fill="#f87541" stroke-width="3.2"/>
+  <circle cx="300" cy="136" r="40" fill="#fff9e8"/>
+  <circle cx="300" cy="136" r="19" fill="#67b3a5"/>
+  <path d="M300 103V110M300 162V169M267 136H274M326 136H333" fill="none" stroke-width="3.3"/>
+  <path d="M274 200h8m36 0h10" stroke-width="15"/>
+  <path d="M274 200h8m36 0h10" stroke="#fff9e8" stroke-width="9"/>
+ </g>
+ <path d="M84 155L99 160M98 122L112 136M360 133L368 102M386 144L403 121" fill="none"/>
+ <path d="M444 144Q448 166 466 170Q449 174 444 195Q441 175 421 170Q441 166 444 144Z" fill="#ffcf42" stroke-width="3.4"/>
+ <path d="M126 445L132 460L146 466L132 472L126 487L120 472L106 466L120 460Z" fill="#ffcf42" stroke-width="3.2"/>
+ <path d="M187 475L215 479M233 482L299 492" fill="none" stroke-width="3"/>
+</g>
+</svg>
